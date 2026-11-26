@@ -1,5 +1,7 @@
 # Final Project [GMPR2010-A02]
 
+[>> Project Management Wesbite <<](https://gmpr2010-pm-rcardozo.netlify.app)
+
 > [!NOTE]
 > *As the project progresses, the README will be updated to include backup copies of any required documents from **both** parts of the final project. Each required document section will be formatted in the README as well as the original files, for quick reference.*
 
