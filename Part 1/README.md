@@ -22,6 +22,123 @@
 
 #### Main Game Loop Algorithm
 
+```
+START
+
+  INITIALIZE grid // generate an 8 by 8 GRID
+  
+  FOR EACH tile IN grid DO
+    ASSIGN terrainType
+  ENDFOR
+  
+  SET movementCost // cost associated with each terrain type
+  SET terrainAccessibility // determine which terrain types are accessible
+  SET prizeLocation // determine location for prize
+  
+  SET navigationPathInvalid = FALSE
+  SET terrainSpecialistPathInvalid = FALSE
+  
+  INITIALIZE finiteStateMachine1, finiteStateMachine2
+  INITIALIZE pathfindingSystem // A* based pathfindingSystem
+  
+  WHILE GAME IS RUNNING AND winner IS NOT SET DO
+  
+    // input handling
+    
+    IF terrainType ENABLED or DISABLED THEN
+      SET terrainAccessibility
+      SET navigationPathInvalid = TRUE
+      SET terrainSpecialistPathInvalid = TRUE
+    ENDIF
+    
+    IF prizeLocation changed by player THEN
+      UPDATE prizeLocation
+      SET navigationPathInvalid = TRUE
+      SET terrainSpecialistPathInvalid = TRUE
+    ENDIF
+    
+    // update loop
+    
+    FOREACH agent IN GAME DO
+      EVALUATE associatedFSM
+      EVALUATE currentState OF associatedFSM
+      EXECUTE behaviour associated with currentState
+      
+      // navigator
+      IF agent == "Navigator" THEN
+        IF destination CHANGES OR path IS INVALID OR navigationPathInvalid == TRUE THEN
+          CALCULATE shortestPathAvailable USING A*
+          SET navigationPathInvalid = FALSE
+        ENDIF
+        
+        IF path IS valid THEN
+          MOVE agent along path
+        ENDIF
+        
+        IF prize is reached THEN
+          SET winner = "Navigator"
+        ENDIF
+      ENDIF
+      
+      // saboteur
+      IF agent == "Saboteur" THEN
+        IF sabotageCooldown expires THEN
+          SELECT randomEligibleTile FROM availableTiles
+          	
+          IF blocking randomEligibleTile PRESERVES a validRoute FOR BOTH navigation agents THEN
+            SET tempBlockedTile = randomEligibleTile
+            SET terrainAccessibility OF tempBlockedTile = INACCESSIBLE
+            SET tempBlockedTileDuration
+            
+            SET navigationPathInvalid = TRUE
+            SET terrainSpecialistPathInvalid = TRUE
+            
+          ENDIF
+          
+          RESET sabotageCooldown
+        ENDIF
+
+        IF tempBlockedTileDuration EXPIRES THEN
+          RESTORE previousTerrainAccessibility OF tempBlockedTile
+          SET tempBlockedTile = NONE
+          SET navigationPathInvalid = TRUE // ensures agents recalculate paths after blocked tile duration lifts
+          SET terrainSpecialistPathInvalid = TRUE // ensures agents recalculate paths after blocked tile duration lifts
+        ENDIF
+
+      ENDIF
+      
+      // terrain specialist
+      IF agent == "Terrain Specialist" THEN
+        IF destination CHANGES OR path IS INVALID OR terrainSpecialistPathInvalid == TRUE THEN
+          CALCULATE lowestCostPath USING weighted A* // use terrain movement cost when calculating path
+          SET terrainSpecialistPathInvalid = FALSE
+        ENDIF
+        
+        IF path IS valid THEN
+          MOVE agent along path
+        ENDIF
+        
+        IF prizeLocationReached THEN
+          SET winner = "Terrain Specialist"
+        ENDIF
+      ENDIF
+    ENDFOR
+    
+    // output
+    
+    UPDATE agentPositions
+    UPDATE terrainTile
+    UPDATE tempBlockedTile
+    
+    IF pathVisualization ENABLED THEN
+      DISPLAY calculatedNavigationPaths
+    ENDIF
+    
+    DISPLAY winner
+  ENDWHILE
+END
+```
+
 #### AI Rules
 
 | Rule | Inputs | Condition | Output | Priority|
