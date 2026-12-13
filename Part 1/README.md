@@ -34,11 +34,11 @@
 
 | From State | Game-State Condition | To State | Resulting Change |
 | - | - | - | - |
-| Idle |  | Calculate Path |  |
-| Calculate Path |  | Following Path |  |
-| Following Path |  | Recalculate Path |  |
-| Recalculate Path |  | Following Path |  |
-| Following Path |  | Goal Reached |  |
+| Idle | Valid prize destination is available. | Calculate Path |  |
+| Calculate Path | Valid path has been *successfully calculated*. | Following Path |  |
+| Following Path | Next tile becomes inaccessible, or the position of the prize is updated. | Recalculate Path |  |
+| Recalculate Path | A new valid path is calculated. | Following Path |  |
+| Following Path | The agent and prize positions match. | Goal Reached |  |
 
 ##### FSM Flowchart
 
