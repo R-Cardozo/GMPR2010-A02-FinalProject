@@ -44,9 +44,28 @@
 
 ##### Transition Table
 
+| From State | Game-State Condition | To State | Resulting Change |
+| - | - | - | - |
+| Evaluate Grid | At least one eligible tile is available. If there are no available tiles, the saboteur remains in the Evaluate Grid state until there is an available tile. | Select Tile |  |
+| Select Tile | A valid tile is selected and preserves available routes. | Sabotage Tile |  |
+| Sabotage Tile | Tile has become successfully blocked. | Cooldown |  |
+| Cooldown | Both the sabotage cooldown and temporarily block duration have expired. | Evaluate Grid |  |
+
 ##### FSM Flowchart
 
+![FSM 2 Flowchart](FSM_2_Flowchart.png)
+
 ##### Integration Explanation
+
+```
+FSM 2 controls the saboteur’s behaviour separate from the other two agents. Unlike the other two agents, A* isn’t used to reach the prize. The primary objective of the agent is to disrupt the other two agents via temporary changes to the available tiles.
+
+Eligible tiles are identified and can only be blocked if they won’t eliminate all valid routes to the prize. Out of the available tiles, one is selected at random and blocked oƯ temporarily.
+
+Once a tile is blocked, the cooldown for the saboteur starts. Once both the cooldown and the duration of the temporary tile block expire, the tiles are enabled again, and the FSM returns to the evaluate grid state.
+
+All actions made by the saboteur directly aƯect the other agents’ navigation paths, resulting in the need for new calculations.
+```
 
 #### Systems and Time Estimate Summary
 
