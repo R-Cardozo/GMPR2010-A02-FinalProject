@@ -16,9 +16,9 @@
 
 | Agent | Primary Behaviour | Brief Role | Planned FSM |
 | - | - | - | - |
-| Agent 1 | Shortest-Path (A*) Navigation. | Attempts to reach the prize using the shortest available path. | FSM 1 |
-| Agent 2 | Environmental Sabotage. | Randomly selects and temporarily blocks currently accessible tiles, rendering them inaccessible. <BR><BR>Does not navigate towards the prize but rather aims to make it harder for the other two agents. | FSM 2 |
-| Agent 3 | Terrain-Based (A*) Navigation. | Prioritizes favourable terrain over other terrain, when possible, while attempting to reach the prize first. | FSM 1 |
+| Agent 1 | Shortest-Path (A*) Navigation | Attempts to reach the prize using the shortest available path. | FSM 1 |
+| Agent 2 | Environmental Sabotage | Randomly selects and temporarily blocks currently accessible tiles, rendering them inaccessible. <BR><BR>Does not navigate towards the prize but rather aims to make it harder for the other two agents. | FSM 2 |
+| Agent 3 | Terrain-Based (A*) Navigation | Prioritizes favourable terrain over other terrain, when possible, while attempting to reach the prize first. | FSM 1 |
 
 ##### Player Role / Interaction
 
