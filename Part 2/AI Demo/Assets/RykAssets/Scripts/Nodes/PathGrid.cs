@@ -14,8 +14,15 @@ public class PathGrid : MonoBehaviour
     [SerializeField] float nodeSize = 1f;
     [SerializeField] private List<GridNode> nodes = new List<GridNode>();
 
-    [Header("Obstacle Settings")]
+    [Header("Pathfinding Settings")]
     [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private AStarPathfinder pathfinder;
+
+    #endregion
+
+    #region Private Variables
+
+    private List<GridNode> currentPath = new List<GridNode>();
 
     #endregion
 }
