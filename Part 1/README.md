@@ -32,11 +32,11 @@
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Idle) |  | No |  |  |
-| State 2 (Calculate Path) |  | No |  |  |
-| State 3 (Following Path) |  | Yes |  |  |
-| State 4 (Recalculate Path) |  | No |  |  |
-| State 5 (Goal Reached) |  | Yes |  |  |
+| State 1 (Idle) | Waits for valid destination/navigation request. | No |  |  |
+| State 2 (Calculate Path) | Requests path from the A* pathfinding system. | No |  |  |
+| State 3 (Following Path) | Moves along the calculated path towards the prize. | Yes |  |  |
+| State 4 (Recalculate Path) | Responds to changes that *invalidate the **current route***. | No |  |  |
+| State 5 (Goal Reached) | Indicates that the agent has reached the prize. | Yes |  |  |
 
 ##### Transition Table
 
