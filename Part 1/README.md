@@ -24,6 +24,16 @@
 
 #### AI Rules
 
+| Rule | Inputs | Condition | Output | Priority|
+| - | - | - | - | - |
+| Rule 1 |  |  |  | 7 |
+| Rule 2 |  |  |  | 2 |
+| Rule 3 |  |  |  | 5 |
+| Rule 4 |  |  |  | 6 |
+| Rule 5 |  |  |  | 1 |
+| Rule 6 |  |  |  | 3 |
+| Rule 7 |  |  |  | 4 |
+
 #### Finite State Machine 1
 
 ##### FSM Purpose and Integration
