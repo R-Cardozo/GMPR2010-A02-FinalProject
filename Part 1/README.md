@@ -44,10 +44,10 @@
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Evaluate Grid) | Checks the environment for all the eligible tiles that can be blocked off. | No | Grid accessibility; occupied tiles; prize position; available routes. |  |
-| State 2 (Select Tile) | Randomly selects one of the available tiles to sabotage. | No | Eligible tile positions; tile accessibility. |  |
-| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration. |  |
-| State 4 (Cooldown) | Waits for the sabotage cooldown to expire while tracking the temporary block duration. <BR><BR> Also restores the previously blocked tile as soon as its temporarily blocked tile duration expires. | No | Sabotage timer, blocked tile, cooldown duration. |  |
+| State 1 (Evaluate Grid) | Checks the environment for all the eligible tiles that can be blocked off. | No | Grid accessibility; occupied tiles; prize position; available routes. | Identify any eligible tiles for tile blocking. |
+| State 2 (Select Tile) | Randomly selects one of the available tiles to sabotage. | No | Eligible tile positions; tile accessibility. | Select a valid tile at random. |
+| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration. | Change selected tile to inaccessible and ensure any tile that was aƯected has a new valid path. |
+| State 4 (Cooldown) | Waits for the sabotage cooldown to expire while tracking the temporary block duration. <BR><BR> Also restores the previously blocked tile as soon as its temporarily blocked tile duration expires. | No | Sabotage timer, blocked tile, cooldown duration. | Restore temporarily blocked tile once duration expires and wait for the sabotage cooldown to expire before attempting another sabotage. |
 
 ##### Transition Table
 
