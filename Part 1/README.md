@@ -22,14 +22,15 @@
 
 | Feature or System | Core | Minimum Requirement Addressed | Brief Description | Estimated Total Time |
 | - | - | - | - | - |
-| Agent 1 | Core | Agent |  | 1 hr 15 mins |
-| Agent 2 | Core | Agent |  | 1 hr 15 mins |
-| Agent 3 | Core | Agent |  | 1 hr 15 mins |
-| FSM System | Core | FSM |  | 4 hrs 20 mins (~2 hours/FSM) |
-| A* Pathfinding | Core | A* |  |  |
-| Scene / Environment | Core | Single environment/demo |  | 6 hours |
-| Path Visualization | Optional | Supporting feature |  | 1 hr 40 mins |
-| Scoreboard | Optional | Supporting feature |  | 1 hr 40 mins |
+| Agent 1 | Core | Agent | Finds shortest route using A*, avoids inaccessible tiles, and recalculates route when a path is blocked or the prize is moved. | 1 hr 15 mins |
+| Agent 2 | Core | Agent | Randomly selects tiles to block to prevent the other agents from accessing them, changes the available paths, and forces the other agents to recalculate their paths as they go. | 1 hr 15 mins |
+| Agent 3 | Core | Agent | Prefers set terrains over others by avoiding specific terrains when possible and recalculates if accessibility to a specific terrain is limited. | 1 hr 15 mins |
+| FSM System | Core | FSM | Implements two finite state machines, one shared by the navigation and terrain specialist agents, and the other for the saboteur agent. The navigation FSM is used to determine the navigation behaviour of the two agents, while the sabotage FSM controls the saboteur’s tile selection, cooldown, and sabotage. | 4 hrs 20 mins (~2 hours/FSM) |
+| A* Pathfinding | Core | A* | Implements both regular A* (navigator agent) and weighted A* (terrain specialist agent) to allow the agents to calculate their respective routes based on tile accessibility and terrain movement costs. | 3 hrs 45 mins |
+| Scene / Environment | Core | Single environment/demo | Creates the grid-style environment, assigns terrain types, agent starting positions, prize location, and includes UI controls for the player to allow dynamic changes to the terrain accessibility and prize relocation. | 6 hours |
+| Path Visualization | Optional | Supporting feature | Displays current planned path for both agents. | 1 hr 40 mins |
+| Scoreboard | Optional | Supporting feature | Shows the current path cost for
+the agents, as well as which agent reached the prize first. | 1 hr 40 mins |
 
 #### Main Game Loop Algorithm
 
