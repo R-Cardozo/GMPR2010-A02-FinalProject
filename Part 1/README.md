@@ -32,6 +32,14 @@
 
 ##### Transition Table
 
+| From State | Game-State Condition | To State | Resulting Change |
+| - | - | - | - |
+| Idle |  | Calculate Path |  |
+| Calculate Path |  | Following Path |  |
+| Following Path |  | Recalculate Path |  |
+| Recalculate Path |  | Following Path |  |
+| Following Path |  | Goal Reached |  |
+
 ##### FSM Flowchart
 
 ![FSM 1 Flowchart](FSM_1_Flowchart.png)
