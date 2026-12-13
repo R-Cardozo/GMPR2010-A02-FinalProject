@@ -32,7 +32,7 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return;
+            return null;
         }
     }
 
@@ -40,7 +40,7 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return;
+            return null;
         }
     }
 
@@ -48,12 +48,18 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return;
+            return null;
         }
     }
 
     #endregion
 
-    #region
+    #region Unity Methods
+
+    private void Awake()
+    {
+        RefreshWalkability();
+    }
+
     #endregion
 }
