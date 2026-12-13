@@ -90,5 +90,21 @@ public class AStarPathfinder : MonoBehaviour
         return horizontalDistance + verticalDistance;
     }
 
+    // Reconstructs start-to-goal path through Parent links
+    private List<GridNode> ReconstructPath(GridNode gridNode)
+    {
+        List<GridNode> path = new List<GridNode>();
+        GridNode currentNode = goalNode;
+
+        while(currentNode != null)
+        {
+            path.Add(currentNode);
+            currentNode = currentNode.Parent;
+        }
+
+        path.Reverse();
+        return path;
+    }
+
     #endregion
 }
