@@ -2,6 +2,9 @@
 
 ***Please note:** This README contains the original document, formatted into a README (this is a copy of the Part 1 README)*
 
+<details>
+<summary> Original GDD </summary>
+
 ## AI Demo
 
 *GMPR2010: Artificial Intelligence for Games*
@@ -328,3 +331,5 @@ https://r-cardozo.notion.site/gmpr2010-project-management)
 [>> Part 2 PM <<](https://r-cardozo.notion.site/gmpr2010-project-management-p2)
 
 *Same Project Management Tool, but copied over to adjust `Time Estimate -> Time Taken`, and `Due Date -> Date`, and update necessary times & estimates.*
+
+</details>
