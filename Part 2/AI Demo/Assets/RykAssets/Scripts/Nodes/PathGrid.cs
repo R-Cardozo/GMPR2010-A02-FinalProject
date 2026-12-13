@@ -53,6 +53,14 @@ public class PathGrid : MonoBehaviour
         }
     }
 
+    public float NodeSize
+    {
+        get
+        {
+            return nodeSize;
+        }
+    }
+
     public GridNode StartNode
     {
         get
