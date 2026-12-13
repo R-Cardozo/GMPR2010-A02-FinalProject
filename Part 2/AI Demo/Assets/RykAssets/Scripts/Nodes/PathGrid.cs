@@ -65,6 +65,7 @@ public class PathGrid : MonoBehaviour
 
     #region Unity Methods
 
+    // Configure node coordinates and refresh walkability on Awake
     private void Awake()
     {
         ConfigureNodeCoordinates();
@@ -75,6 +76,7 @@ public class PathGrid : MonoBehaviour
 
     #region Public Methods
 
+    // Convert grid coordinate into it's world-space position
     public Vector3 GridToWorld(int gridX, int gridY)
     {
         Vector3 gridOffset = new Vector3(
