@@ -215,5 +215,16 @@ public class PathGrid : MonoBehaviour
         return nodes[nodeIndex];
     }
 
+    // Adds a node to the neighbour collection if it exists and is walkable
+    private void AddNeighbourIfWalkable(List<GridNode> neighbours, int gridX, int gridY)
+    {
+        GridNode neighbourNode = GetNode(gridX, gridY);
+
+        if(neighbourNode == null || !neighbourNode.IsWalkable)
+            return;
+        
+        neighbours.Add(neighbourNode);
+    }
+
     #endregion
 }
