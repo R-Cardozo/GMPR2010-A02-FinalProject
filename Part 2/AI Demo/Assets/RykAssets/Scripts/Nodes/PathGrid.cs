@@ -147,6 +147,8 @@ public class PathGrid : MonoBehaviour
         AddNeighbourIfWalkable(neighbours, coordinate.x + 1, coordinate.y);
         AddNeighbourIfWalkable(neighbours, coordinate.x, coordinate.y - 1);
         AddNeighbourIfWalkable(neighbours, coordinate.x - 1, coordinate.y);
+
+        return neighbours;
     }
 
     #endregion
