@@ -211,6 +211,8 @@ public class PathGrid : MonoBehaviour
 
         if(nodeIndex < 0 || nodeIndex >= nodes.Count)
             return null;
+        
+        return nodes[nodeIndex];
     }
 
     #endregion
