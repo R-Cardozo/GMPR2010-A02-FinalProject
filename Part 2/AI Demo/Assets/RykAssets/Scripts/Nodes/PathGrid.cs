@@ -196,6 +196,8 @@ public class PathGrid : MonoBehaviour
         {
             if(node == null)
                 continue;
+            
+            node.SetCoordinate(WorldToCoordinate(node.WorldPosition));
         }
     }
 
