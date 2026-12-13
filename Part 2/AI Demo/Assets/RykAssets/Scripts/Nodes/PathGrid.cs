@@ -226,5 +226,20 @@ public class PathGrid : MonoBehaviour
         neighbours.Add(neighbourNode);
     }
 
+    // Draws grid and current path in scene view
+    private void OnDrawGizmos()
+    {
+        if(nodes == null)
+            return;
+        
+        foreach(GridNode node in nodes)
+        {
+            if(node == null)
+                continue;
+            
+            Color nodeColour = node.IsWalkable ? new Color(1f, 1f, 1f, 0.12f) : new Color(0f, 0f, 0f, 0.45f);
+        }
+    }
+
     #endregion
 }
