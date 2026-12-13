@@ -40,6 +40,12 @@
 
 ##### FSM Purpose and Integration
 
+| Field | Response |
+| - | - |
+| Agent or System Controlled | Agent (saboteur) |
+| FSM Purpose | Controls the environmental disruption of the saboteur. When an agent evaluates the grid, the saboteur selects a random tile and blocks it. <BR><BR> The saboteur doesn’t navigate towards the prize, as its only goal is to make it harder for the other two agents to get to the prize. |
+| Connection to Main Loop / Agent Logic | During the update in the main game loop, the FSM receives grid information, including tile accessibility, the position of the prize, eligible sabotage target tiles, and a sabotage cooldown. <BR><BR> The current state of the saboteur determines whether a tile is accessible, blocked, or restored (if previously blocked). |
+
 ##### State Table
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
