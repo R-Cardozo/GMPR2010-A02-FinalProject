@@ -30,6 +30,14 @@
 
 ##### State Table
 
+| State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
+| - | - | - | - | - |
+| State 1 (Idle) |  |  |  |  |
+| State 2 (Calculate Path) |  |  |  |  |
+| State 3 (Following Path) |  |  |  |  |
+| State 4 (Recalculate Path) |  |  |  |  |
+| State 5 (Goal Reached) |  |  |  |  |
+
 ##### Transition Table
 
 | From State | Game-State Condition | To State | Resulting Change |
