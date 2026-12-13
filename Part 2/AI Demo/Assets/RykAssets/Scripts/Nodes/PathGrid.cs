@@ -88,5 +88,16 @@ public class PathGrid : MonoBehaviour
         return gridOrigin.position + gridOffset;
     }
 
+    // Convert world-position into a grid coordinate
+    public Vector2Int WorldToCoordinate(Vector3 worldPosition)
+    {
+        Vector3 relativePosition = worldPosition - gridOrigin.position;
+
+        int gridX = Mathf.FloorToInt(relativePosition.x / nodeSize);
+        int gridY = Mathf.FloorToInt(relativePosition.z / nodeSize);
+
+        return new Vector2Int(gridX, gridY);
+    }
+
     #endregion
 }
