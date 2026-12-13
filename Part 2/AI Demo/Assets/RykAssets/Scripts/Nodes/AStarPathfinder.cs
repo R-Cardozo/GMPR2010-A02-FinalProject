@@ -51,6 +51,12 @@ public class AStarPathfinder : MonoBehaviour
                     neighbourNode.HCost = CalculateDistance(neighbourNode, goalNode);
                     neighbourNode.CalculateFCost();
                 }
+
+                if (!neighbourNode.IsOpen)
+                {
+                    neighbourNode.IsOpen = true;
+                    openNodes.Add(neighbourNode);
+                }
             }
         }
     }
