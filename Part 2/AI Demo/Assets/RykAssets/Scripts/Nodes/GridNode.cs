@@ -66,5 +66,16 @@ public class GridNode : MonoBehaviour
         FCost = GCost + HCost;
     }
 
+    // Restores the node to an unused search state
+    public void ResetSearch()
+    {
+        GCost = int.MaxValue;
+        HCost = 0;
+        FCost = int.MaxValue;
+        IsOpen = false;
+        IsClosed = false;
+        Parent = null;
+    }
+
     #endregion
 }
