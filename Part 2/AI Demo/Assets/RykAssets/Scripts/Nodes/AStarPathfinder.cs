@@ -43,6 +43,14 @@ public class AStarPathfinder : MonoBehaviour
                     movementCost = neighbourNode.MovementCost;
                 
                 int candidateGCost = currentNode.GCost + movementCost;
+
+                if(candidateGCost < neighbourNode.GCost)
+                {
+                    neighbourNode.Parent = currentNode;
+                    neighbourNode.GCost = candidateGCost;
+                    neighbourNode.HCost = CalculateDistance(neighbourNode, goalNode);
+                    neighbourNode.CalculateFCost();
+                }
             }
         }
     }
