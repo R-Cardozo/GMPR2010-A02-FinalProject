@@ -60,5 +60,11 @@ public class GridNode : MonoBehaviour
         coordinate = newCoordinate;
     }
 
+    // Updates the total estimate path cost
+    public void CalculateFCost()
+    {
+        FCost = GCost + HCost;
+    }
+
     #endregion
 }
