@@ -28,6 +28,12 @@
 
 ##### FSM Purpose and Integration
 
+| Field | Response |
+| - | - |
+| Agent or System Controlled | Agent (navigation agent and terrain specialist agents) |
+| FSM Purpose | Controls the navigation of both agents and determines what an agent is currently doing: calculating/recalculating a path, following a path, or if the agent has reached the prize. |
+| Connection to Main Loop / Agent Logic | The FSM receives information about the agents’ position, current path, tile accessibility, and terrain movement costs. <BR><BR> The current state determines whether an A* calculation should be made, if the AI should follow an existing path, or stop moving. |
+
 ##### State Table
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
