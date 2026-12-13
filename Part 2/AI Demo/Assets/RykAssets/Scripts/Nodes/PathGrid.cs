@@ -12,6 +12,10 @@ public class PathGrid : MonoBehaviour
 
     [Header("Node Settings")]
     [SerializeField] float nodeSize = 1f;
+    [SerializeField] private List<GridNode> nodes = new List<GridNode>();
+
+    [Header("Obstacle Settings")]
+    [SerializeField] private LayerMask obstacleMask;
 
     #endregion
 }
