@@ -18,6 +18,16 @@
 
 ##### Environment
 
+```
+The environment itself is a top-down view of an 8x8 grid, with the possibility for larger grids (if additional grids are added, the player will be able to select a grid size on the UI).
+
+The currently planned terrain types include tundra, mountains, plains, forest, and bodies of water.
+
+Terrain accessibility is chosen by the player, but the saboteur can also block oƯ currently accessible tiles.
+
+Each agent is spawned in a diƯerent area of the map.
+```
+
 #### Project Scope
 
 | Feature or System | Core | Minimum Requirement Addressed | Brief Description | Estimated Total Time |
