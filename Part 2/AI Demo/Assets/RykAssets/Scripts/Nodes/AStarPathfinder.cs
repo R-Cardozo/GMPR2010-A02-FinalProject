@@ -71,6 +71,12 @@ public class AStarPathfinder : MonoBehaviour
     private GridNode GetLowestCostNode(List<GridNode> openNodes)
     {
         GridNode bestNode = openNodes[0];
+
+        foreach(GridNode candidateNode in openNodes)
+        {
+            if(candidateNode.FCost < bestNode.FCost || candidateNode.FCost == bestNode.FCost && candidateNode.HCost < bestNode.HCost)
+                bestNode = candidateNode;
+        }
     }
 
     #endregion
