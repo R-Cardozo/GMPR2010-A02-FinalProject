@@ -140,6 +140,8 @@ public class PathGrid : MonoBehaviour
     public List<GridNode> GetNeighbours(GridNode node)
     {
         List<GridNode> neighbours = new List<GridNode>();
+
+        Vector2Int coordinate = node.Coordinate;
     }
 
     #endregion
