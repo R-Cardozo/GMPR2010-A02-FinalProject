@@ -5,7 +5,7 @@
 
 ## Part 1
 
-[>> Part 1 - Project Management Wesbite <<](https://gmpr2010-pm-rcardozo.netlify.app)
+[>> Part 1 - Project Management Wesbite <<](https://r-cardozo.notion.site/gmpr2010-project-management)
 
 <details>
     <summary>Assignment Information</summary>
@@ -28,7 +28,7 @@
 
 ## Part 2
 
-[>> Part 2 - Project Management Wesbite <<](https://gmpr2010-pm-rcardozo.netlify.app)
+[>> Part 2 - Project Management Wesbite <<](https://r-cardozo.notion.site/gmpr2010-project-management)
 
 <details>
     <summary>Assignment Information</summary>
