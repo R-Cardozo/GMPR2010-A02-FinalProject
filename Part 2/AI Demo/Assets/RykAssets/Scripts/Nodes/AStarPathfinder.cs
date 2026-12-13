@@ -77,6 +77,8 @@ public class AStarPathfinder : MonoBehaviour
             if(candidateNode.FCost < bestNode.FCost || candidateNode.FCost == bestNode.FCost && candidateNode.HCost < bestNode.HCost)
                 bestNode = candidateNode;
         }
+
+        return bestNode;
     }
 
     #endregion
