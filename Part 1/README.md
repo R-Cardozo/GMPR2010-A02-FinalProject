@@ -26,13 +26,13 @@
 
 | Rule | Inputs | Condition | Output | Priority|
 | - | - | - | - | - |
-| Rule 1 | Agent position; prize position. | Neither navigator nor terrain specialist have reached the prize yet. |  | 7 |
-| Rule 2 | Current path; tile accessibility. | Next tile in planned path is blocked. |  | 2 |
-| Rule 3 | Grid tiles; randomized selection. | Saboteur’s sabotage timer expires. |  | 5 |
-| Rule 4 | Terrain type; movement cost. | Terrain specialist compares total movement costs before selecting a route. |  | 6 |
-| Rule 5 | Agent position; prize position. | Agent reaches the prize. |  | 1 |
-| Rule 6 | Prize position; current path. | Prize is relocated. |  | 3 |
-| Rule 7 | Terrain accessibility. | Player disables a terrain type. |  | 4 |
+| Rule 1 | Agent position; prize position. | Neither navigator nor terrain specialist have reached the prize yet. | Navigate towards the prize. | 7 |
+| Rule 2 | Current path; tile accessibility. | Next tile in planned path is blocked. | Recalculate A* path. | 2 |
+| Rule 3 | Grid tiles; randomized selection. | Saboteur’s sabotage timer expires. | Select and block a *valid* tile. | 5 |
+| Rule 4 | Terrain type; movement cost. | Terrain specialist compares total movement costs before selecting a route. | Prefer the route that has a lower cost. | 6 |
+| Rule 5 | Agent position; prize position. | Agent reaches the prize. | Declare the winner. | 1 |
+| Rule 6 | Prize position; current path. | Prize is relocated. | Recalculate A* path. | 3 |
+| Rule 7 | Terrain accessibility. | Player disables a terrain type. | Update grid and invalidate the affected terrain tiles. | 4 |
 
 #### Finite State Machine 1
 
@@ -96,7 +96,7 @@ When the Calculate Path or Recalculate Path states are entered, A* is called. Fo
 | - | - | - | - | - |
 | State 1 (Evaluate Grid) | Checks the environment for all the eligible tiles that can be blocked off. | No | Grid accessibility; occupied tiles; prize position; available routes. | Identify any eligible tiles for tile blocking. |
 | State 2 (Select Tile) | Randomly selects one of the available tiles to sabotage. | No | Eligible tile positions; tile accessibility. | Select a valid tile at random. |
-| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration. | Change selected tile to inaccessible and ensure any tile that was aƯected has a new valid path. |
+| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration. | Change selected tile to inaccessible and ensure any tile that was affected has a new valid path. |
 | State 4 (Cooldown) | Waits for the sabotage cooldown to expire while tracking the temporary block duration. <BR><BR> Also restores the previously blocked tile as soon as its temporarily blocked tile duration expires. | No | Sabotage timer, blocked tile, cooldown duration. | Restore temporarily blocked tile once duration expires and wait for the sabotage cooldown to expire before attempting another sabotage. |
 
 ##### Transition Table
@@ -117,11 +117,11 @@ When the Calculate Path or Recalculate Path states are entered, A* is called. Fo
 ```
 FSM 2 controls the saboteur’s behaviour separate from the other two agents. Unlike the other two agents, A* isn’t used to reach the prize. The primary objective of the agent is to disrupt the other two agents via temporary changes to the available tiles.
 
-Eligible tiles are identified and can only be blocked if they won’t eliminate all valid routes to the prize. Out of the available tiles, one is selected at random and blocked oƯ temporarily.
+Eligible tiles are identified and can only be blocked if they won’t eliminate all valid routes to the prize. Out of the available tiles, one is selected at random and blocked off temporarily.
 
 Once a tile is blocked, the cooldown for the saboteur starts. Once both the cooldown and the duration of the temporary tile block expire, the tiles are enabled again, and the FSM returns to the evaluate grid state.
 
-All actions made by the saboteur directly aƯect the other agents’ navigation paths, resulting in the need for new calculations.
+All actions made by the saboteur directly affect the other agents’ navigation paths, resulting in the need for new calculations.
 ```
 
 #### Systems and Time Estimate Summary
@@ -142,7 +142,7 @@ All actions made by the saboteur directly aƯect the other agents’ navigation 
 | Agents | All three agents operate within the same environment and demonstrate their distinct behaviours. <BR><BR> Both navigation agents (navigator and terrain specialist) can reach the prize, and the saboteur can block any **eligible** tiles. |
 | FSM System | Both FSMs function correctly and contain a minimum of 4 states each. <BR><BR> Transitions between states are based on in-game conditions, with each FSM successfully controlling its assigned agents’ behaviours. |
 | A* Pathfinding | The navigator finds the shortest available route, while the terrain specialist finds the lowest costing route, based on the terrain movement costs. <BR><BR> Both agents avoid inaccessible tiles and recalculate paths when their path becomes invalid or tiles are updated. |
-| Scene / Environment | An 8x8 grid with diƯerent terrain types, agent starting positions, and prize location is generated. <BR><BR> Player UI can control the terrain accessibility and is able to relocate the prize - with both relevant agents responding accordingly. |
+| Scene / Environment | An 8x8 grid with different terrain types, agent starting positions, and prize location is generated. <BR><BR> Player UI can control the terrain accessibility and is able to relocate the prize - with both relevant agents responding accordingly. |
 
 #### Project-Management Evidence
 
