@@ -6,6 +6,7 @@ public class GridNode : MonoBehaviour
 
     [SerializeField] private Vector2Int coordinate;
     [SerializeField] private bool isWalkable = true;
+    [SerializeField] private int movementCost = 1;
 
     #endregion
 
@@ -47,6 +48,18 @@ public class GridNode : MonoBehaviour
         set
         {
             isWalkable = value;
+        }
+    }
+
+    public int MovementCost
+    {
+        get
+        {
+            return movementCost;
+        }
+        set
+        {
+            movementCost = Mathf.Max(1, value);
         }
     }
 
