@@ -98,12 +98,9 @@ All actions made by the saboteur directly aƯect the other agents’ navigation 
 
 | Field | Response |
 | - | - |
-| Tool Used | The tool used will be **Notion Databases**. Each task has
-an estimated completion time and date, and allows for
-progress to be monitored throughout development. |
-| Export or Screenshot File Name | CompetitiveTerrainMaze_PM.png |
-| Accessible Link* | 
-https://r-cardozo.notion.site/gmpr2010-project-management |
+| Tool Used | The tool used will be **Notion Databases**. Each task has an estimated completion time and date, and allows for progress to be monitored throughout development. |
+| Export or Screenshot File Name | `CompetitiveTerrainMaze_PM.png` |
+| Accessible Link* | https://r-cardozo.notion.site/gmpr2010-project-management |
 
 *Please note the link can be found various times throughout the document*
 
