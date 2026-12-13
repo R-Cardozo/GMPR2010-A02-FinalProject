@@ -34,6 +34,8 @@
 
 ##### FSM Flowchart
 
+![FSM 1 Flowchart](FSM_1_Flowchart.png)
+
 ##### Integration Explanation
 
 ```
