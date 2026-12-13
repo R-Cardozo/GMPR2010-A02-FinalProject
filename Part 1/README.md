@@ -20,7 +20,7 @@
 ##### Demo Concept
 
 ```
-The demo features a terrain-focused maze in which two agents compete to get to a prize first, with a third agent aiming to sabotage both. The navigator agent uses A* to find the shortest possible route, the terrain specialist agent uses weighted A* to get the lowest-cost route based on terrain movement costs, and the saboteur temporarily blocks oƯ random eligible tiles to disrupt the other two agents’ pathfinding. As the environment changes, the navigation agents are required to recalculate their paths to the prize, eƯectively demonstrating A* decision-making, finite state machines, and dynamic pathfinding
+The demo features a terrain-focused maze in which two agents compete to get to a prize first, with a third agent aiming to sabotage both. The navigator agent uses A* to find the shortest possible route, the terrain specialist agent uses weighted A* to get the lowest-cost route based on terrain movement costs, and the saboteur temporarily blocks off random eligible tiles to disrupt the other two agents’ pathfinding. As the environment changes, the navigation agents are required to recalculate their paths to the prize, effectively demonstrating A* decision-making, finite state machines, and dynamic pathfinding
 ```
 
 ##### Agent Summary
@@ -34,7 +34,7 @@ The demo features a terrain-focused maze in which two agents compete to get to a
 ##### Player Role / Interaction
 
 ```
-Player interaction is via UI controls that allow the player to control the environment by disabling specific terrain types. Toggling these environments on and oƯ force the agents to re-calculate their paths to find the best possible route to the prize, based on their specific navigation types.
+Player interaction is via UI controls that allow the player to control the environment by disabling specific terrain types. Toggling these environments on and off force the agents to re-calculate their paths to find the best possible route to the prize, based on their specific navigation types.
 
 Additionally, the player can choose to move the prize to a new tile, which also forces the AI agents to recalculate their paths to the new destination.
 ```
@@ -46,9 +46,9 @@ The environment itself is a top-down view of an 8x8 grid, with the possibility f
 
 The currently planned terrain types include tundra, mountains, plains, forest, and bodies of water.
 
-Terrain accessibility is chosen by the player, but the saboteur can also block oƯ currently accessible tiles.
+Terrain accessibility is chosen by the player, but the saboteur can also block off currently accessible tiles.
 
-Each agent is spawned in a diƯerent area of the map.
+Each agent is spawned in a different area of the map.
 ```
 
 #### Project Scope
