@@ -166,5 +166,18 @@ public class PathGrid : MonoBehaviour
         currentPath.Clear();
     }
 
+    // Runs A* using supplied starting and destination nodes
+    public List<GridNode> RunSearch(GridNode startNode, GridNode goalNode)
+    {
+        if(pathfinder == null || startNode == null || goalNode == null)
+        {
+            CurrentPath.Clear();
+            return currentPath;
+        }
+
+        currentPath = pathfinder.FindPath(this, startNode, goalNode);
+        return currentPath;
+    }
+
     #endregion
 }
