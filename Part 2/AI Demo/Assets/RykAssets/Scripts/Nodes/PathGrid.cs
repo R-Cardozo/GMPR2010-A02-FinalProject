@@ -137,6 +137,7 @@ public class PathGrid : MonoBehaviour
         }
     }
 
+    // Return walkable cardinal neighbours of a node
     public List<GridNode> GetNeighbours(GridNode node)
     {
         List<GridNode> neighbours = new List<GridNode>();
