@@ -201,5 +201,17 @@ public class PathGrid : MonoBehaviour
         }
     }
 
+    // Returns node at a grid coordinate
+    private GridNode GetNode(int gridX, int gridY)
+    {
+        if(gridX < 0 || gridX >= gridWidth || gridY < 0 || gridY >= gridHeight)
+            return null;
+        
+        int nodeIndex = gridY * gridWidth + gridX;
+
+        if(nodeIndex < 0 || nodeIndex >= nodes.Count)
+            return null;
+    }
+
     #endregion
 }
