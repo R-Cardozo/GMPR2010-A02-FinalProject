@@ -44,10 +44,10 @@
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Evaluate Grid) |  |  |  |  |
-| State 2 (Select Tile) |  |  |  |  |
-| State 3 (Sabotage Tile) |  |  |  |  |
-| State 4 (Cooldown) |  |  |  |  |
+| State 1 (Evaluate Grid) |  | No |  |  |
+| State 2 (Select Tile) |  | No |  |  |
+| State 3 (Sabotage Tile) | No |  |  |  |
+| State 4 (Cooldown) |  | No |  |  |
 
 ##### Transition Table
 
