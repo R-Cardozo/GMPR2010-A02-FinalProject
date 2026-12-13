@@ -62,4 +62,10 @@ public class PathGrid : MonoBehaviour
     }
 
     #endregion
+
+    #region Public Methods
+
+    
+
+    #endregion
 }
