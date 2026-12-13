@@ -24,6 +24,26 @@ public class AStarPathfinder : MonoBehaviour
         while(openNodes.Count > 0)
         {
             GridNode currentNode = GetLowestCostNode(openNodes);
+
+            if(currentNode == goalNode)
+                return ReconstructPath(goalNode);
+            
+            openNodes.Remove(currentNode);
+            currentNode.IsOpen = false;
+            currentNode.IsClosed = true;
+
+            foreach(GridNode neighbourNode in pathGrid.GetNeighbours(currentNode))
+            {
+                if(neighbourNode.IsClosed)
+                    continue;
+                
+                int movementCost = 1;
+
+                if(useTerrainCosts)
+                    movementCost = neighbourNode.MovementCost;
+                
+                int candidateGCost = currentNode.GCost + movementCost;
+            }
         }
     }
 
