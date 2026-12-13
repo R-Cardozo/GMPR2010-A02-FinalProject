@@ -32,11 +32,11 @@
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Idle) |  |  |  |  |
-| State 2 (Calculate Path) |  |  |  |  |
-| State 3 (Following Path) |  |  |  |  |
-| State 4 (Recalculate Path) |  |  |  |  |
-| State 5 (Goal Reached) |  |  |  |  |
+| State 1 (Idle) |  | No |  |  |
+| State 2 (Calculate Path) |  | No |  |  |
+| State 3 (Following Path) |  | Yes |  |  |
+| State 4 (Recalculate Path) |  | No |  |  |
+| State 5 (Goal Reached) |  | Yes |  |  |
 
 ##### Transition Table
 
