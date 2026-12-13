@@ -26,13 +26,13 @@
 
 | Rule | Inputs | Condition | Output | Priority|
 | - | - | - | - | - |
-| Rule 1 | Agent position; prize position. |  |  | 7 |
-| Rule 2 | Current path; tile accessibility. |  |  | 2 |
-| Rule 3 | Grid tiles; randomized selection. |  |  | 5 |
-| Rule 4 | Terrain type; movement cost. |  |  | 6 |
-| Rule 5 | Agent position; prize position. |  |  | 1 |
-| Rule 6 | Prize position; current path. |  |  | 3 |
-| Rule 7 | Terrain accessibility. |  |  | 4 |
+| Rule 1 | Agent position; prize position. | Neither navigator nor terrain specialist have reached the prize yet. |  | 7 |
+| Rule 2 | Current path; tile accessibility. | Next tile in planned path is blocked. |  | 2 |
+| Rule 3 | Grid tiles; randomized selection. | Saboteur’s sabotage timer expires. |  | 5 |
+| Rule 4 | Terrain type; movement cost. | Terrain specialist compares total movement costs before selecting a route. |  | 6 |
+| Rule 5 | Agent position; prize position. | Agent reaches the prize. |  | 1 |
+| Rule 6 | Prize position; current path. | Prize is relocated. |  | 3 |
+| Rule 7 | Terrain accessibility. | Player disables a terrain type. |  | 4 |
 
 #### Finite State Machine 1
 
