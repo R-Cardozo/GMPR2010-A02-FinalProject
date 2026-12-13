@@ -82,6 +82,8 @@ public class PathGrid : MonoBehaviour
             0f,
             (gridY + 0.5f) * nodeSize
         );
+
+        return gridOrigin.position + gridOffset;
     }
 
     #endregion
