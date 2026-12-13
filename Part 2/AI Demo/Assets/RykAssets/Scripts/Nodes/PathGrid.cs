@@ -238,6 +238,22 @@ public class PathGrid : MonoBehaviour
                 continue;
             
             Color nodeColour = node.IsWalkable ? new Color(1f, 1f, 1f, 0.12f) : new Color(0f, 0f, 0f, 0.45f);
+
+            if(currentPath != null && currentPath.Contains(node))
+                nodeColour = new Color(0f, 1f, 1f, 0.45f);
+            else if(node.IsClosed)
+                nodeColour = new Color(1f, 0.55f, 0f, 0.20f);
+            else if(node.IsOpen)
+                nodeColour = new Color(1f, 1f, 0f, 0.20f);
+            
+            Gizmos.color = nodeColour;
+
+            Vector3 gizmoPosition = node.WorldPosition + Vector3.up * gizmoHeight;
+
+            Gizmos.DrawCube(
+                gizmoPosition,
+                new Vector3(nodeSize * 0.9f, 0.05f, nodeSize * 0.9f)
+            );
         }
     }
 
