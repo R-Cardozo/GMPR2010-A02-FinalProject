@@ -29,8 +29,7 @@
 | A* Pathfinding | Core | A* | Implements both regular A* (navigator agent) and weighted A* (terrain specialist agent) to allow the agents to calculate their respective routes based on tile accessibility and terrain movement costs. | 3 hrs 45 mins |
 | Scene / Environment | Core | Single environment/demo | Creates the grid-style environment, assigns terrain types, agent starting positions, prize location, and includes UI controls for the player to allow dynamic changes to the terrain accessibility and prize relocation. | 6 hours |
 | Path Visualization | Optional | Supporting feature | Displays current planned path for both agents. | 1 hr 40 mins |
-| Scoreboard | Optional | Supporting feature | Shows the current path cost for
-the agents, as well as which agent reached the prize first. | 1 hr 40 mins |
+| Scoreboard | Optional | Supporting feature | Shows the current path cost for the agents, as well as which agent reached the prize first. | 1 hr 40 mins |
 
 #### Main Game Loop Algorithm
 
