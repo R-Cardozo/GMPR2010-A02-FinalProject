@@ -20,6 +20,17 @@
 
 #### Project Scope
 
+| Feature or System | Core | Minimum Requirement Addressed | Brief Description | Estimated Total Time |
+| - | - | - | - | - |
+| Agent 1 | Core |  |  |  |
+| Agent 2 | Core |  |  |  |
+| Agent 3 | Core |  |  |  |
+| FSM System | Core |  |  |  |
+| A* Pathfinding | Core |  |  |  |
+| Scene / Environment | Core |  |  |  |
+| Path Visualization | Optional |  |  |  |
+| Scoreboard | Optional |  |  |  |
+
 #### Main Game Loop Algorithm
 
 ```
