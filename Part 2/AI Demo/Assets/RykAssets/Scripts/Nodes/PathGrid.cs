@@ -33,7 +33,7 @@ public class PathGrid : MonoBehaviour
     {
         get
         {
-            return CurrentPath;
+            return currentPath;
         }
     }
 
