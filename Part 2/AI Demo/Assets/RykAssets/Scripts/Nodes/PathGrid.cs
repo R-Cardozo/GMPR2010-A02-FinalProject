@@ -186,4 +186,18 @@ public class PathGrid : MonoBehaviour
     }
 
     #endregion
+
+    #region Private Methods
+
+    // Assigns coordinates to nodes using their world positions
+    private void ConfigureNodeCoordinates()
+    {
+        foreach(GridNode node in nodes)
+        {
+            if(node == null)
+                continue;
+        }
+    }
+
+    #endregion
 }
