@@ -61,22 +61,6 @@ public class PathGrid : MonoBehaviour
         }
     }
 
-    public GridNode StartNode
-    {
-        get
-        {
-            return null;
-        }
-    }
-
-    public GridNode GoalNode
-    {
-        get
-        {
-            return null;
-        }
-    }
-
     #endregion
 
     #region Unity Methods
