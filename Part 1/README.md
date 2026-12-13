@@ -8,7 +8,7 @@
 
 #### Project Information
 
-|  |  |
+| Field |  |
 | - | - |
 | Student Name | -Ryker Cardozo- |
 | Project Title | -Competitive Terrain-Based Maze- |
