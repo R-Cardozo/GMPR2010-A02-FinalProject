@@ -38,5 +38,17 @@ public class GridNode : MonoBehaviour
         }
     }
 
+    public bool IsWalkable
+    {
+        get
+        {
+            return isWalkable;
+        }
+        set
+        {
+            isWalkable = value;
+        }
+    }
+
     #endregion
 }
