@@ -52,12 +52,12 @@
 
 | System | Purpose | Core | Estimated Total Time | Dependency |
 | - | - | - | - | - |
-| Agents |  |  |  |  |
-| FSM System |  |  |  |  |
-| A* Pathfinding |  |  |  |  |
-| Scene / Environment |  |  |  |  |
-| Additional System |  |  |  |  |
-| Additional System |  |  |  |  |
+| Agents |  | Core | 3 hrs 45 mins | A* Pathfinding; Scene / Environment |
+| FSM System |  | Core | ~4 hrs 20 mins | Agents |
+| A* Pathfinding |  | Core | 3 hrs 45 mins | Scene / Environment |
+| Scene / Environment |  | Core | 6 hrs | N/A |
+| Additional System |  | Optional | 1 hr 40 mins | A* Pathfinding |
+| Additional System |  | Optional | 1 hr 40 mins | Agents |
 
 ##### Definitions of Done
 
