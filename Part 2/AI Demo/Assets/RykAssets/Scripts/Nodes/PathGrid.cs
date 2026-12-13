@@ -179,5 +179,11 @@ public class PathGrid : MonoBehaviour
         return currentPath;
     }
 
+    // Store path for visualization
+    public void SetPath(List<GridNode> path)
+    {
+        currentPath = path;
+    }
+
     #endregion
 }
