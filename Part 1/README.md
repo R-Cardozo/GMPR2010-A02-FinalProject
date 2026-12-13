@@ -52,9 +52,9 @@
 
 | System | Purpose | Core | Estimated Total Time | Dependency |
 | - | - | - | - | - |
-| Agents |  | Core | 3 hrs 45 mins | A* Pathfinding; Scene / Environment |
-| FSM System |  | Core | ~4 hrs 20 mins | Agents |
-| A* Pathfinding |  | Core | 3 hrs 45 mins | Scene / Environment |
+| Agents |Implements three distinct AI agents: Shortest-path Navigator; Environmental sabotage; and terrain-aware navigation. | Core | 3 hrs 45 mins | A* Pathfinding; Scene / Environment |
+| FSM System | Implements two FSMs that control the navigating agents’ shared lifecycle, and the saboteur’s behaviour. | Core | ~4 hrs 20 mins | Agents |
+| A* Pathfinding | Calculates the shortest and terrain-weighted paths while consistently responding to any changes regarding the tile accessibility and prize position. | Core | 3 hrs 45 mins | Scene / Environment |
 | Scene / Environment |  | Core | 6 hrs | N/A |
 | Additional System |  | Optional | 1 hr 40 mins | A* Pathfinding |
 | Additional System |  | Optional | 1 hr 40 mins | Agents |
