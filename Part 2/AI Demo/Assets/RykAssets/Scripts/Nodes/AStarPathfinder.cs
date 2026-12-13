@@ -91,7 +91,7 @@ public class AStarPathfinder : MonoBehaviour
     }
 
     // Reconstructs start-to-goal path through Parent links
-    private List<GridNode> ReconstructPath(GridNode gridNode)
+    private List<GridNode> ReconstructPath(GridNode goalNode)
     {
         List<GridNode> path = new List<GridNode>();
         GridNode currentNode = goalNode;
