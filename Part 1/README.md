@@ -46,10 +46,10 @@
 
 | From State | Game-State Condition | To State | Resulting Change |
 | - | - | - | - |
-| Evaluate Grid | At least one eligible tile is available. If there are no available tiles, the saboteur remains in the Evaluate Grid state until there is an available tile. | Select Tile |  |
-| Select Tile | A valid tile is selected and preserves available routes. | Sabotage Tile |  |
-| Sabotage Tile | Tile has become successfully blocked. | Cooldown |  |
-| Cooldown | Both the sabotage cooldown and temporarily block duration have expired. | Evaluate Grid |  |
+| Evaluate Grid | At least one eligible tile is available. If there are no available tiles, the saboteur remains in the Evaluate Grid state until there is an available tile. | Select Tile | Begin selecting random sabotage target. |
+| Select Tile | A valid tile is selected and preserves available routes. | Sabotage Tile | Temporarily block selected tile. |
+| Sabotage Tile | Tile has become successfully blocked. | Cooldown | Start sabotage cooldown timer. |
+| Cooldown | Both the sabotage cooldown and temporarily block duration have expired. | Evaluate Grid | Restore the blocked tile once its temporary duration has expired, and once sabotage cooldown has expired, evaluate grid again. |
 
 ##### FSM Flowchart
 
