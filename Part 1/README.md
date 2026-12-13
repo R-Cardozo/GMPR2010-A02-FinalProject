@@ -52,6 +52,14 @@
 
 ##### Definitions of Done
 
+| System | Definition of Done |
+| - | - |
+| Agents | All three agents operate within the same environment and demonstrate their distinct behaviours. Both navigation agents (navigator and terrain specialist) can reach the prize, and the saboteur can block any **eligible** tiles. |
+| FSM System | Both FSMs function correctly and contain a minimum of 4 states each. Transitions between states are based on in-game conditions, with each FSM successfully controlling its assigned agents’ behaviours. |
+| A* Pathfinding | The navigator finds the shortest available route, while the terrain specialist finds the lowest costing route, based on the terrain
+movement costs. Both agents avoid inaccessible tiles and recalculate paths when their path becomes invalid or tiles are updated. |
+| Scene / Environment | An 8x8 grid with diƯerent terrain types, agent starting positions, and prize location is generated. Player UI can control the terrain accessibility and is able to relocate the prize - with both relevant agents responding accordingly. |
+
 #### Project-Management Evidence
 
 | Field | Response |
