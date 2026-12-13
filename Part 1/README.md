@@ -22,9 +22,9 @@
 
 | Feature or System | Core | Minimum Requirement Addressed | Brief Description | Estimated Total Time |
 | - | - | - | - | - |
-| Agent 1 | Core |  |  |  |
-| Agent 2 | Core |  |  |  |
-| Agent 3 | Core |  |  |  |
+| Agent 1 | Core | Agent |  | 1 hr 15 mins |
+| Agent 2 | Core | Agent |  | 1 hr 15 mins |
+| Agent 3 | Core | Agent |  | 1 hr 15 mins |
 | FSM System | Core |  |  |  |
 | A* Pathfinding | Core |  |  |  |
 | Scene / Environment | Core |  |  |  |
