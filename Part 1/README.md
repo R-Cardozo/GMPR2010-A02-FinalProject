@@ -51,6 +51,7 @@
 #### Systems and Time Estimate Summary
 
 | System | Purpose | Core | Estimated Total Time | Dependency |
+| - | - | - | - | - |
 | Agents |  |  |  |  |
 | FSM System |  |  |  |  |
 | A* Pathfinding |  |  |  |  |
