@@ -1,6 +1,6 @@
 # Part 2
 
-***Please note:** This README contains the original document, formatted into a README (this is a copy of the Part 1 README)*
+***Please note:** The bottom of this README contains the original GDD, which can also be found under the `Part 1` folder.*
 
 <details>
 <summary> Original GDD </summary>
