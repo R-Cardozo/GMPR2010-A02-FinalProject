@@ -25,7 +25,7 @@
 | Agent 1 | Core | Agent |  | 1 hr 15 mins |
 | Agent 2 | Core | Agent |  | 1 hr 15 mins |
 | Agent 3 | Core | Agent |  | 1 hr 15 mins |
-| FSM System | Core | FSM |  | 4 hrs 20 mins <BR><BR>(~2 hours/FSM) |
+| FSM System | Core | FSM |  | 4 hrs 20 mins (~2 hours/FSM) |
 | A* Pathfinding | Core | A* |  |  |
 | Scene / Environment | Core | Single environment/demo |  | 6 hours |
 | Path Visualization | Optional | Supporting feature |  | 1 hr 40 mins |
