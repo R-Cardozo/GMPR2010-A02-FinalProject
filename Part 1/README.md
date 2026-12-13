@@ -323,7 +323,6 @@ https://r-cardozo.notion.site/gmpr2010-project-management)
 
 *Original Project Management Tool, kept unchanged (aside from change in title name `GMPR2010 Project Management -> Part 1: GMPR2010 Project Management`).*
 
-[>> Part 2 PM <<](
-https://r-cardozo.notion.site/gmpr2010-project-management)
+[>> Part 2 PM <<](https://r-cardozo.notion.site/gmpr2010-project-management-p2)
 
 *Same Project Management Tool, but copied over to adjust `Time Estimate -> Time Taken`, and `Due Date -> Date`, and update necessary times & estimates.*
