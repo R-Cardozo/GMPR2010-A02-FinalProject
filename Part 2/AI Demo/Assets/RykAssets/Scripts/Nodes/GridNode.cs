@@ -19,4 +19,24 @@ public class GridNode : MonoBehaviour
     public GridNode Parent;
 
     #endregion
+
+    #region Public Properties
+
+    public Vector2Int Coordinate
+    {
+        get
+        {
+            return coordinate;
+        }
+    }
+
+    public Vector3 WorldPosition
+    {
+        get
+        {
+            return transform.position;
+        }
+    }
+
+    #endregion
 }
