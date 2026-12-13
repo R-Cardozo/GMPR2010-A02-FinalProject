@@ -167,7 +167,7 @@ public class PathGrid : MonoBehaviour
     }
 
     // Runs A* using supplied starting and destination nodes
-    public List<GridNode> RunSearch(GridNode startNode, GridNode goalNode)
+    public List<GridNode> RunSearch(GridNode startNode, GridNode goalNode, bool useTerrainCosts = false)
     {
         if(pathfinder == null || startNode == null || goalNode == null)
         {
@@ -175,7 +175,7 @@ public class PathGrid : MonoBehaviour
             return currentPath;
         }
 
-        currentPath = pathfinder.FindPath(this, startNode, goalNode);
+        currentPath = pathfinder.FindPath(this, startNode, goalNode, useTerrainCosts);
         return currentPath;
     }
 
