@@ -121,6 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5769186899665729551}
+  - component: {fileID: -5613293458336026937}
   m_Layer: 0
   m_Name: Tundra
   m_TagString: Untagged
@@ -147,6 +148,27 @@ Transform:
   - {fileID: 7021461321544291258}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-5613293458336026937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6248399961323858985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167be0bad98d03b4490fd66223b0ecda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridNode
+  coordinate: {x: 0, y: 0}
+  isWalkable: 1
+  movementCost: 3
+  GCost: 0
+  HCost: 0
+  FCost: 0
+  IsOpen: 0
+  IsClosed: 0
+  Parent: {fileID: 0}
 --- !u!1 &9127376518660511057
 GameObject:
   m_ObjectHideFlags: 0

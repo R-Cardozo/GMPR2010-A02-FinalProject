@@ -622,6 +622,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109258304466069344, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+      propertyPath: gizmoHeight
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1781056928657011813, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
       propertyPath: m_Name
       value: Navigation

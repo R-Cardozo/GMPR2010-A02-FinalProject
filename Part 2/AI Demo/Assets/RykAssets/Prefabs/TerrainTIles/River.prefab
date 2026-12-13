@@ -121,6 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2895432603367134476}
+  - component: {fileID: 3736783878465193284}
   m_Layer: 0
   m_Name: River
   m_TagString: Untagged
@@ -149,6 +150,27 @@ Transform:
   - {fileID: 858770753465363971}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3736783878465193284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5205873169814748289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167be0bad98d03b4490fd66223b0ecda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridNode
+  coordinate: {x: 0, y: 0}
+  isWalkable: 0
+  movementCost: 1
+  GCost: 0
+  HCost: 0
+  FCost: 0
+  IsOpen: 0
+  IsClosed: 0
+  Parent: {fileID: 0}
 --- !u!1 &8237455372739041608
 GameObject:
   m_ObjectHideFlags: 0

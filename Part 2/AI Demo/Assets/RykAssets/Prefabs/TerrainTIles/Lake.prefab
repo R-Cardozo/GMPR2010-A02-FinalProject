@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2305778846498283541}
+  - component: {fileID: -8689014654132188071}
   m_Layer: 0
   m_Name: Lake
   m_TagString: Untagged
@@ -34,6 +35,27 @@ Transform:
   - {fileID: 4254337836352124259}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-8689014654132188071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3682779285692804888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167be0bad98d03b4490fd66223b0ecda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridNode
+  coordinate: {x: 0, y: 0}
+  isWalkable: 0
+  movementCost: 1
+  GCost: 0
+  HCost: 0
+  FCost: 0
+  IsOpen: 0
+  IsClosed: 0
+  Parent: {fileID: 0}
 --- !u!1 &7359671930256382283
 GameObject:
   m_ObjectHideFlags: 0
