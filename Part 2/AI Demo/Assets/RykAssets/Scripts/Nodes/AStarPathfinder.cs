@@ -12,6 +12,19 @@ public class AStarPathfinder : MonoBehaviour
 
         if(pathGrid == null || startNode == null || goalNode == null || !startNode.IsWalkable || !goalNode.IsWalkable)
             return new List<GridNode>();
+        
+        pathGrid.ResetSearch();
+
+        startNode.GCost = 0;
+        startNode.HCost = CalculateDistance(startNode, goalNode);
+        startNode.CalculateFCost();
+        startNode.IsOpen = true;
+        openNodes.Add(startNode);
+
+        while(openNodes.Count > 0)
+        {
+            GridNode currentNode = GetLowestCostNode(openNodes);
+        }
     }
 
     #endregion
