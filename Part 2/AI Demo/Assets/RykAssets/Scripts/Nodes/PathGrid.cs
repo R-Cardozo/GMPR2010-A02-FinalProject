@@ -152,5 +152,19 @@ public class PathGrid : MonoBehaviour
         return neighbours;
     }
 
+    // Clears A* search information from every node
+    public void ResetSearch()
+    {
+        foreach(GridNode node in nodes)
+        {
+            if(node == null)
+                continue;
+            
+            node.ResetSearch();
+        }
+
+        currentPath.Clear();
+    }
+
     #endregion
 }
