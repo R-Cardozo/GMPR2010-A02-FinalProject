@@ -126,7 +126,7 @@ public class PathGrid : MonoBehaviour
                 continue;
             
             bool isBlocked = Physics.CheckBox(
-                node.worldPosition,
+                node.WorldPosition,
                 halfExtents,
                 Quaternion.identity,
                 obstacleMask,
