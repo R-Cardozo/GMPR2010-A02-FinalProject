@@ -36,6 +36,16 @@
 
 ##### Integration Explanation
 
+```
+FSM 1 controls the navigation behaviour of both agents (navigator and terrain specialist), and although they use the same states, their A* configurations differ slightly. The navigator uses regular A* with equal movement costs to find the route that has the fewest steps, while the terrain specialist uses weighted A* to check for movement costs specific to each terrain type to find the lowest total movement cost.
+
+During the main gameplay loop, the FSM is evaluated and determines when an agent should choose to recalculate a path or move along an existing path.
+
+If the player changes the accessibility of terrain, a tile is blocked by the saboteur, or the prize is relocated, the agents are required to recalculate their paths.
+
+When the Calculate Path or Recalculate Path states are entered, A* is called. For the agent to transition into the Following Path state, there must be an available, valid path. The Goal Reached state happens only once an agent reaches the prize.
+```
+
 #### Finite State Machine 2
 
 ##### FSM Purpose and Integration
