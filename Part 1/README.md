@@ -28,8 +28,8 @@
 | FSM System | Core |  |  |  |
 | A* Pathfinding | Core |  |  |  |
 | Scene / Environment | Core |  |  |  |
-| Path Visualization | Optional |  |  |  |
-| Scoreboard | Optional |  |  |  |
+| Path Visualization | Optional | Supporting feature |  | 1 hr 40 mins |
+| Scoreboard | Optional | Supporting feature |  | 1 hr 40 mins |
 
 #### Main Game Loop Algorithm
 
