@@ -103,6 +103,11 @@ public class PathGrid : MonoBehaviour
     public GridNode WorldToNode(Vector3 worldPosition)
     {
         Vector2Int coordinate = WorldToCoordinate(worldPosition);
+
+        if(coordinate.x < 0 || coordinate.x >= gridWidth || coordinate.y < 0 || coordinate.y >= gridHeight)
+            return null;
+        
+        return GetNode(coordinate.x, coordinate.y);
     }
 
     #endregion
