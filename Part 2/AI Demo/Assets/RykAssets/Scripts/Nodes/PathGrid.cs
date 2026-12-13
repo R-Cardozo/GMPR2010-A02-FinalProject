@@ -110,5 +110,32 @@ public class PathGrid : MonoBehaviour
         return GetNode(coordinate.x, coordinate.y);
     }
 
+    // Update walkability using current obstacle geometry
+    [ContextMenu("Refresh Walkability")]
+    public void RefreshWalkability()
+    {
+        Vector3 halfExtents = new Vector3(
+            nodeSize * 0.45f,
+            0.5f,
+            nodeSize * 0.45f
+        );
+
+        foreach(GridNode node in nodes)
+        {
+            if(node == null)
+                continue;
+            
+            bool isBlocked = Physics.CheckBox(
+                node.worldPosition,
+                halfExtents,
+                Quaternion.identity,
+                obstacleMask,
+                QueryTriggerInteraction.Ignore
+            );
+
+            node.IsWalkable != !isBlocked;
+        }
+    }
+
     #endregion
 }
