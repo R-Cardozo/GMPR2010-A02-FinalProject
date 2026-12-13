@@ -67,6 +67,7 @@ public class PathGrid : MonoBehaviour
 
     private void Awake()
     {
+        ConfigureNodeCoordinates();
         RefreshWalkability();
     }
 
