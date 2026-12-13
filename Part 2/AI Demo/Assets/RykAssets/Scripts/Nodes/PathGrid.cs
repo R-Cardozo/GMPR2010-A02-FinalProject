@@ -142,6 +142,11 @@ public class PathGrid : MonoBehaviour
         List<GridNode> neighbours = new List<GridNode>();
 
         Vector2Int coordinate = node.Coordinate;
+
+        AddNeighbourIfWalkable(neighbours, coordinate.x, coordinate.y + 1);
+        AddNeighbourIfWalkable(neighbours, coordinate.x + 1, coordinate.y);
+        AddNeighbourIfWalkable(neighbours, coordinate.x, coordinate.y - 1);
+        AddNeighbourIfWalkable(neighbours, coordinate.x - 1, coordinate.y);
     }
 
     #endregion
