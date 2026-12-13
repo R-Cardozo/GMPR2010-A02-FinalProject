@@ -64,4 +64,14 @@ public class AStarPathfinder : MonoBehaviour
     }
 
     #endregion
+
+    #region Private Methods
+
+    // Selects the Open node with the lowest F and H cost
+    private GridNode GetLowestCostNode(List<GridNode> openNodes)
+    {
+        GridNode bestNode = openNodes[0];
+    }
+
+    #endregion
 }
