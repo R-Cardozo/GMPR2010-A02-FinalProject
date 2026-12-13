@@ -8,9 +8,20 @@
 
 #### Project Information
 
+|  |  |
+| - | - |
+| Student Name | -Ryker Cardozo- |
+| Project Title | -Competitive Terrain-Based Maze- |
+| Date | 2026-12-03 |
+| Project-Management Tool | Notion (Databases) |
+
 #### AI Demo Overview
 
 ##### Demo Concept
+
+```
+The demo features a terrain-focused maze in which two agents compete to get to a prize first, with a third agent aiming to sabotage both. The navigator agent uses A* to find the shortest possible route, the terrain specialist agent uses weighted A* to get the lowest-cost route based on terrain movement costs, and the saboteur temporarily blocks oƯ random eligible tiles to disrupt the other two agents’ pathfinding. As the environment changes, the navigation agents are required to recalculate their paths to the prize, eƯectively demonstrating A* decision-making, finite state machines, and dynamic pathfinding
+```
 
 ##### Agent Summary
 
