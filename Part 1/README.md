@@ -187,13 +187,13 @@ END
 
 | Rule | Inputs | Condition | Output | Priority|
 | - | - | - | - | - |
-| Rule 1 | Agent position; prize position. | Neither navigator nor terrain specialist have reached the prize yet. | Navigate towards the prize. | 7 |
-| Rule 2 | Current path; tile accessibility. | Next tile in planned path is blocked. | Recalculate A* path. | 2 |
-| Rule 3 | Grid tiles; randomized selection. | Saboteur’s sabotage timer expires. | Select and block a *valid* tile. | 5 |
-| Rule 4 | Terrain type; movement cost. | Terrain specialist compares total movement costs before selecting a route. | Prefer the route that has a lower cost. | 6 |
-| Rule 5 | Agent position; prize position. | Agent reaches the prize. | Declare the winner. | 1 |
-| Rule 6 | Prize position; current path. | Prize is relocated. | Recalculate A* path. | 3 |
-| Rule 7 | Terrain accessibility. | Player disables a terrain type. | Update grid and invalidate the affected terrain tiles. | 4 |
+| Rule 1 | Agent position; prize position | Neither navigator nor terrain specialist have reached the prize yet. | Navigate towards the prize. | 7 |
+| Rule 2 | Current path; tile accessibility | Next tile in planned path is blocked. | Recalculate A* path. | 2 |
+| Rule 3 | Grid tiles; randomized selection | Saboteur’s sabotage timer expires. | Select and block a *valid* tile. | 5 |
+| Rule 4 | Terrain type; movement cost | Terrain specialist compares total movement costs before selecting a route. | Prefer the route that has a lower cost. | 6 |
+| Rule 5 | Agent position; prize position | Agent reaches the prize. | Declare the winner. | 1 |
+| Rule 6 | Prize position; current path | Prize is relocated. | Recalculate A* path. | 3 |
+| Rule 7 | Terrain accessibility | Player disables a terrain type. | Update grid and invalidate the affected terrain tiles. | 4 |
 
 #### Finite State Machine 1
 
@@ -209,11 +209,11 @@ END
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Idle) | Waits for valid destination/navigation request. | No | Agent position; prize position. | Wait until there is a navigation target available. |
-| State 2 (Calculate Path) | Requests path from the A* pathfinding system. | No | Agent position; prize position; grid accessibility; terrain costs. | Calculate and store a valid path. |
-| State 3 (Following Path) | Moves along the calculated path towards the prize. | Yes | Current path; agent position; next tile position. | Move towards the *next tile*. |
-| State 4 (Recalculate Path) | Responds to changes that *invalidate the **current route***. | No | Current path; tile accessibility; updated prize position. | Request a new A* action. |
-| State 5 (Goal Reached) | Indicates that the agent has reached the prize. | Yes | Agent position; prize position. | Stops movement and registers the agent as the winner. |
+| State 1 (Idle) | Waits for valid destination/navigation request. | No | Agent position; prize position | Wait until there is a navigation target available. |
+| State 2 (Calculate Path) | Requests path from the A* pathfinding system. | No | Agent position; prize position; grid accessibility; terrain costs | Calculate and store a valid path. |
+| State 3 (Following Path) | Moves along the calculated path towards the prize. | Yes | Current path; agent position; next tile position | Move towards the *next tile*. |
+| State 4 (Recalculate Path) | Responds to changes that *invalidate the **current route***. | No | Current path; tile accessibility; updated prize position | Request a new A* action. |
+| State 5 (Goal Reached) | Indicates that the agent has reached the prize. | Yes | Agent position; prize position | Stops movement and registers the agent as the winner. |
 
 ##### Transition Table
 
@@ -255,10 +255,10 @@ When the Calculate Path or Recalculate Path states are entered, A* is called. Fo
 
 | State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
 | - | - | - | - | - |
-| State 1 (Evaluate Grid) | Checks the environment for all the eligible tiles that can be blocked off. | No | Grid accessibility; occupied tiles; prize position; available routes. | Identify any eligible tiles for tile blocking. |
-| State 2 (Select Tile) | Randomly selects one of the available tiles to sabotage. | No | Eligible tile positions; tile accessibility. | Select a valid tile at random. |
-| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration. | Change selected tile to inaccessible and ensure any tile that was affected has a new valid path. |
-| State 4 (Cooldown) | Waits for the sabotage cooldown to expire while tracking the temporary block duration. <BR><BR> Also restores the previously blocked tile as soon as its temporarily blocked tile duration expires. | No | Sabotage timer, blocked tile, cooldown duration. | Restore temporarily blocked tile once duration expires and wait for the sabotage cooldown to expire before attempting another sabotage. |
+| State 1 (Evaluate Grid) | Checks the environment for all the eligible tiles that can be blocked off. | No | Grid accessibility; occupied tiles; prize position; available routes | Identify any eligible tiles for tile blocking. |
+| State 2 (Select Tile) | Randomly selects one of the available tiles to sabotage. | No | Eligible tile positions; tile accessibility | Select a valid tile at random. |
+| State 3 (Sabotage Tile) | Temporarily blocks the tile with the intention of disrupting the other agents. | No | Selected tile; current tile accessibility, cooldown duration | Change selected tile to inaccessible and ensure any tile that was affected has a new valid path. |
+| State 4 (Cooldown) | Waits for the sabotage cooldown to expire while tracking the temporary block duration. <BR><BR> Also restores the previously blocked tile as soon as its temporarily blocked tile duration expires. | No | Sabotage timer, blocked tile, cooldown duration | Restore temporarily blocked tile once duration expires and wait for the sabotage cooldown to expire before attempting another sabotage. |
 
 ##### Transition Table
 
