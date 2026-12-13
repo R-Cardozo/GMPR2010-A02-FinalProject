@@ -16,6 +16,12 @@
 
 ##### Player Role / Interaction
 
+```
+Player interaction is via UI controls that allow the player to control the environment by disabling specific terrain types. Toggling these environments on and oƯ force the agents to re-calculate their paths to find the best possible route to the prize, based on their specific navigation types.
+
+Additionally, the player can choose to move the prize to a new tile, which also forces the AI agents to recalculate their paths to the new destination.
+```
+
 ##### Environment
 
 ```
