@@ -23,3 +23,27 @@
 #### Main Game Loop Algorithm
 
 #### AI Rules
+
+#### Finite State Machine 1
+
+##### FSM Purpose and Integration
+
+##### State Table
+
+##### Transition Table
+
+##### FSM Flowchart
+
+##### Integration Explanation
+
+#### Finite State Machine 2
+
+##### FSM Purpose and Integration
+
+##### State Table
+
+##### Transition Table
+
+##### FSM Flowchart
+
+##### Integration Explanation
