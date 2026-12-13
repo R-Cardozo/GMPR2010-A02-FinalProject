@@ -51,4 +51,14 @@ public class GridNode : MonoBehaviour
     }
 
     #endregion
+
+    #region Public Methods
+
+    // Assigns grid coordinate calculated by PathGrid
+    public void SetCoordinate(Vector2Int newCoordinate)
+    {
+        coordinate = newCoordinate;
+    }
+
+    #endregion
 }
