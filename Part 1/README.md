@@ -35,7 +35,7 @@
 | State 1 (Idle) | Waits for valid destination/navigation request. | No | Agent position; prize position. | Wait until there is a navigation target available. |
 | State 2 (Calculate Path) | Requests path from the A* pathfinding system. | No | Agent position; prize position; grid accessibility; terrain costs. | Calculate and store a valid path. |
 | State 3 (Following Path) | Moves along the calculated path towards the prize. | Yes | Current path; agent position; next tile position. | Move towards the *next tile*. |
-| State 4 (Recalculate Path) | Responds to changes that *invalidate the **current route***. | No | Current path; tile accessibility; updated prize position | Request a new A* action. |
+| State 4 (Recalculate Path) | Responds to changes that *invalidate the **current route***. | No | Current path; tile accessibility; updated prize position. | Request a new A* action. |
 | State 5 (Goal Reached) | Indicates that the agent has reached the prize. | Yes | Agent position; prize position. | Stops movement and registers the agent as the winner. |
 
 ##### Transition Table
