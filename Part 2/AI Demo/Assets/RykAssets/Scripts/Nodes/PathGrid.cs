@@ -12,6 +12,7 @@ public class PathGrid : MonoBehaviour
 
     [Header("Node Settings")]
     [SerializeField] float nodeSize = 1f;
+    [SerializeField] float gizmoHeight = 0.3f;
     [SerializeField] private List<GridNode> nodes = new List<GridNode>();
 
     [Header("Pathfinding Settings")]
@@ -28,6 +29,30 @@ public class PathGrid : MonoBehaviour
 
     #region Public Properties
 
+    public List<GridNode> CurrentPath
+    {
+        get
+        {
+            return CurrentPath;
+        }
+    }
+
+    public int GridWidth
+    {
+        get
+        {
+            return gridWidth;
+        }
+    }
+
+    public int GridHeight
+    {
+        get
+        {
+            return gridHeight;
+        }
+    }
+
     public GridNode StartNode
     {
         get
@@ -37,14 +62,6 @@ public class PathGrid : MonoBehaviour
     }
 
     public GridNode GoalNode
-    {
-        get
-        {
-            return null;
-        }
-    }
-
-    public List<GridNode> CurrentPath
     {
         get
         {
@@ -65,7 +82,7 @@ public class PathGrid : MonoBehaviour
 
     #region Public Methods
 
-    
+
 
     #endregion
 }
