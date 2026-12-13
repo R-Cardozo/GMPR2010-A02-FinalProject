@@ -81,5 +81,14 @@ public class AStarPathfinder : MonoBehaviour
         return bestNode;
     }
 
+    // Calculates Manhattan grid distance between two nodes
+    private int CalculateDistance(GridNode firstNode, GridNode secondNode)
+    {
+        int horizontalDistance = Mathf.Abs(firstNode.Coordinate.x - secondNode.Coordinate.x);
+        int verticalDistance = Mathf.Abs(firstNode.Coordinate.y - secondNode.Coordinate.y);
+
+        return horizontalDistance + verticalDistance;
+    }
+
     #endregion
 }
