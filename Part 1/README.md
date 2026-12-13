@@ -54,5 +54,26 @@
 
 #### Project-Management Evidence
 
+| Field | Response |
+| - | - |
+| Tool Used | The tool used will be **Notion Databases**. Each task has
+an estimated completion time and date, and allows for
+progress to be monitored throughout development. |
+| Export or Screenshot File Name | CompetitiveTerrainMaze_PM.png |
+| Accessible Link* | 
+https://r-cardozo.notion.site/gmpr2010-project-management |
+
+*Please note the link can be found various times throughout the document*
+
 ##### Export Preview
 ![Competitive Terrain Maze Project Management](CompetitiveTerrainMaze_PM.png)
+
+[>> Part 1 PM <<](
+https://r-cardozo.notion.site/gmpr2010-project-management)
+
+*Original Project Management Tool, kept unchanged (aside from change in title name `GMPR2010 Project Management -> Part 1: GMPR2010 Project Management`).*
+
+[>> Part 2 PM <<](
+https://r-cardozo.notion.site/gmpr2010-project-management)
+
+*Same Project Management Tool, but copied over to adjust `Time Estimate -> Time Taken`, and `Due Date -> Date`, and update necessary times & estimates.*
