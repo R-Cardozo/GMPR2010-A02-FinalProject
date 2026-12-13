@@ -75,7 +75,14 @@ public class PathGrid : MonoBehaviour
 
     #region Public Methods
 
-
+    public Vector3 GridToWorld(int gridX, int gridY)
+    {
+        Vector3 gridOffset = new Vector3(
+            (gridX + 0.5f) * nodeSize,
+            0f,
+            (gridY + 0.5f) * nodeSize
+        );
+    }
 
     #endregion
 }
