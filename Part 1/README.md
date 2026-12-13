@@ -26,13 +26,13 @@
 
 | Rule | Inputs | Condition | Output | Priority|
 | - | - | - | - | - |
-| Rule 1 |  |  |  | 7 |
-| Rule 2 |  |  |  | 2 |
-| Rule 3 |  |  |  | 5 |
-| Rule 4 |  |  |  | 6 |
-| Rule 5 |  |  |  | 1 |
-| Rule 6 |  |  |  | 3 |
-| Rule 7 |  |  |  | 4 |
+| Rule 1 | Agent position; prize position. |  |  | 7 |
+| Rule 2 | Current path; tile accessibility. |  |  | 2 |
+| Rule 3 | Grid tiles; randomized selection. |  |  | 5 |
+| Rule 4 | Terrain type; movement cost. |  |  | 6 |
+| Rule 5 | Agent position; prize position. |  |  | 1 |
+| Rule 6 | Prize position; current path. |  |  | 3 |
+| Rule 7 | Terrain accessibility. |  |  | 4 |
 
 #### Finite State Machine 1
 
