@@ -42,6 +42,13 @@
 
 ##### State Table
 
+| State | Purpose / Behaviour | Movement Related? | Information Used | Resulting Action |
+| - | - | - | - | - |
+| State 1 (Evaluate Grid) |  |  |  |  |
+| State 2 (Select Tile) |  |  |  |  |
+| State 3 (Sabotage Tile) |  |  |  |  |
+| State 4 (Cooldown) |  |  |  |  |
+
 ##### Transition Table
 
 | From State | Game-State Condition | To State | Resulting Change |
