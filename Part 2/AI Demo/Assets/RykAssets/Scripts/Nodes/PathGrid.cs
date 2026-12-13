@@ -25,4 +25,35 @@ public class PathGrid : MonoBehaviour
     private List<GridNode> currentPath = new List<GridNode>();
 
     #endregion
+
+    #region Public Properties
+
+    public GridNode StartNode
+    {
+        get
+        {
+            return;
+        }
+    }
+
+    public GridNode GoalNode
+    {
+        get
+        {
+            return;
+        }
+    }
+
+    public List<GridNode> CurrentPath
+    {
+        get
+        {
+            return;
+        }
+    }
+
+    #endregion
+
+    #region
+    #endregion
 }
