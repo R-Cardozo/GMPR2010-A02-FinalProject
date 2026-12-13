@@ -133,7 +133,7 @@ public class PathGrid : MonoBehaviour
                 QueryTriggerInteraction.Ignore
             );
 
-            node.IsWalkable != !isBlocked;
+            node.IsWalkable = !isBlocked;
         }
     }
 
