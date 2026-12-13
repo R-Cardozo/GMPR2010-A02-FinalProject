@@ -99,5 +99,11 @@ public class PathGrid : MonoBehaviour
         return new Vector2Int(gridX, gridY);
     }
 
+    // Convert world-position into a node, and return null if position is outside of the grid
+    public GridNode WorldToNode(Vector3 worldPosition)
+    {
+        Vector2Int coordinate = WorldToCoordinate(worldPosition);
+    }
+
     #endregion
 }
