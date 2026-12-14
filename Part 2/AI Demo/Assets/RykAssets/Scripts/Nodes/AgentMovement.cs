@@ -78,8 +78,8 @@ public class AgentMovement : MonoBehaviour
             return;
         }
 
-        // Preserve agent's height and position offset above starting tile
-        movementOffset = transform.position - startNode.WorldPosition;
+        // Start agent at centre of tile so that movement and path positions line up better with the grid
+        movementOffset = new Vector3(0f, transform.position.y - startNode.WorldPosition.y, 0f);
 
         currentPathIndex = 1;
 
