@@ -18,4 +18,13 @@ public class AgentMovement : MonoBehaviour
     [SerializeField] private LineRenderer pathLine;
 
     #endregion
+    
+    #region Private Variables
+
+    private List<GridNode> currentPath = new List<GridNode>();
+    private int currentPathIndex;
+    private Vector3 movementOffset;
+    private bool isMoving;
+
+    #endregion
 }
