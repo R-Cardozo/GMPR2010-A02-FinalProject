@@ -71,7 +71,10 @@ public class AgentMovement : MonoBehaviour
         {
             Debug.LogWarning($"{name} could not find a valid path.");
             isMoving = false;
-            pathLine.enabled = false;
+            
+            if(pathLine != null)
+                pathLine.enabled = false;
+            
             return;
         }
 
