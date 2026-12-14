@@ -68,7 +68,7 @@ public class GridGenerator : MonoBehaviour
 
         winner.Value = winningAgent;
 
-        if(winningAgent != null)
+        if(winnerText != null)
             winnerText.text = $"Winner: {winner.Value}";
     }
 
