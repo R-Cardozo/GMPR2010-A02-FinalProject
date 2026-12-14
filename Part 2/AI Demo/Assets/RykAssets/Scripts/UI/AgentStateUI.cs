@@ -13,4 +13,17 @@ public class AgentStateUI : MonoBehaviour
     [SerializeField] private TMP_Text currentStateText;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void Update()
+    {
+        if(controller == null)
+            return;
+        
+        if(currentStateText != null)
+            currentStateText.text = controller.CurrentState.ToString();
+    }
+
+    #endregion
 }
