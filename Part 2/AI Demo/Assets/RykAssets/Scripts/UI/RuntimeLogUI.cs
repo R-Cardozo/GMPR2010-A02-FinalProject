@@ -12,4 +12,18 @@ public class RuntimeLogUI : MonoBehaviour
     [SerializeField] private ScrollRect scrollRect;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void OnEnable()
+    {
+        Application.logMessageReceived += HandleLog;
+    }
+
+    private void OnDisable()
+    {
+        Application.logMessageReceived -= HandleLog;
+    }
+
+    #endregion
 }
