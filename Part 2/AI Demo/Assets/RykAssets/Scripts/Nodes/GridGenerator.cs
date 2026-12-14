@@ -68,6 +68,8 @@ public class GridGenerator : MonoBehaviour
                         Debug.LogError("Terrain prefab is missing its GridNode component.");
                         return;
                     }
+
+                    generatedNodes.Add(node);
                 }
             }
         }
