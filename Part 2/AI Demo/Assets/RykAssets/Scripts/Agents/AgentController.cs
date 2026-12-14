@@ -23,6 +23,7 @@ public class AgentController : MonoBehaviour
 
     public AgentState CurrentState => currentState;
     public Vector3 AgentPosition => transform.position;
+    public string AgentName => agentName;
 
     #endregion
     
