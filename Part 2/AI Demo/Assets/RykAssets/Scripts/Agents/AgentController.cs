@@ -92,4 +92,16 @@ public class AgentController : MonoBehaviour
     }
 
     #endregion
+    
+    #region FSM Methods
+
+    private void EnterState(AgentState newState)
+    {
+        currentState = newState;
+        actionPerformed = false;
+
+        Debug.Log($"{agentName} Entered State: {currentState}");
+    }
+
+    #endregion
 }
