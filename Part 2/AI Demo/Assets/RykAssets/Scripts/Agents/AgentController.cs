@@ -13,7 +13,9 @@ public class AgentController : MonoBehaviour
     
     #region Private Variables
 
-    
+    private AgentState currentState = AgentState.Idle;
+    private bool actionPerformed;
+    private bool routeChanged;
 
     #endregion
 }
