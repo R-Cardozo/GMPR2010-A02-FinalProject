@@ -27,4 +27,16 @@ public class AgentMovement : MonoBehaviour
     private bool isMoving;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void Update()
+    {
+        if(!isMoving)
+            return;
+        
+        MoveAlongPath();
+    }
+
+    #endregion
 }
