@@ -135,5 +135,18 @@ public class AgentController : MonoBehaviour
         EnterState(AgentState.FollowingPath);
     }
 
+    private void FollowingPath()
+    {
+        if (routeChanged)
+        {
+            routeChanged = false;
+            EnterState(AgentState.RecalculatePath);
+            return;
+        }
+
+        if(agentMovement.HasReachedDestination)
+            EnterState(AgentState.GoalReached);
+    }
+
     #endregion
 }
