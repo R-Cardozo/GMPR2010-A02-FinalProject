@@ -65,5 +65,13 @@ public class AgentController : MonoBehaviour
         EnterState(AgentState.CalculatePath);
     }
 
+    // Stop movement before regenerating grid
+    public void StopNavigation()
+    {
+        agentMovement.StopNavigation();
+        routeChanged = false;
+        EnterState(AgentState.Idle);
+    }
+
     #endregion
 }
