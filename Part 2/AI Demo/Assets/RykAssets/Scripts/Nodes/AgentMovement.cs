@@ -66,6 +66,14 @@ public class AgentMovement : MonoBehaviour
         }
 
         currentPath = pathGrid.RunSearch(startNode, goalNode, useTerrainCosts);
+
+        if(currentPath.Count == 0)
+        {
+            Debug.LogWarning($"{name} could not find a valid path.");
+            isMoving = false;
+            pathLine.enabled = false;
+            return;
+        }
     }
 
     #endregion
