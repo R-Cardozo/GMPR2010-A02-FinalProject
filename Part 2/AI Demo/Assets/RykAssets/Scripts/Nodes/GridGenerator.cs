@@ -104,5 +104,12 @@ public class GridGenerator : MonoBehaviour
         return navigatorPath.Count > 0 && specialistPath.Count > 0;
     }
 
+    // Clears each tile in grid when called
+    private void ClearGrid()
+    {
+        for(int i = gridParent.childCount - 1; i >= 0; i--)
+            Destroy(gridParent.GetChild(i).gameObject);
+    }
+
     #endregion
 }
