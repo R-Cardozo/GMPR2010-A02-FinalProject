@@ -110,6 +110,7 @@ public class GridGenerator : MonoBehaviour
                     if(node == null)
                     {
                         Debug.LogError("Terrain prefab is missing its GridNode component.");
+                        isGenerating = false;
                         yield break;
                     }
 
