@@ -80,5 +80,16 @@ public class AgentController : MonoBehaviour
         EnterState(AgentState.Idle);
     }
 
+    // Notify FSM that current route may no longer be valid
+    public void NotifyEnvironmentChange()
+    {
+        routeChanged = true;
+
+        if(currentState == AgentState.FollowingPath)
+            EnterState(AgentState.RecalculatePath);
+        else if(currentState == AgentState.Idle)
+            EnterState(AgentState.CalculatePath);
+    }
+
     #endregion
 }
