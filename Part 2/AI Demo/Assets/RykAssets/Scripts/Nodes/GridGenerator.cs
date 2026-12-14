@@ -107,10 +107,40 @@ public class GridGenerator : MonoBehaviour
         GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
 
         if(navigatorNode == null || specialistNode == null || prizeNode == null)
+        {
+            Debug.LogWarning("An agent/prize is outside of the grid.");
             return false;
+        }
+
+        // Check if navigator is on a tile that is walkable
+        if (!navigatorNode.IsWalkable)
+        {
+            Debug.LogWarning("Navigator is on an inaccessible tile.");
+            return false;
+        }
+
+        // Check if terrain specialist is on a tile that is walkable
+        if (!specialistNode.IsWalkable)
+        {
+            Debug.LogWarning("Terrain Specialist is on an inaccessible tile.");
+            return false;
+        }
+
+        // Check if prize is an a tile that is walkable
+        if (!prizeNode.IsWalkable)
+        {
+            Debug.LogWarning("Prize is on an inaccessible tile.");
+            return false;
+        }
         
         List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
         List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
+
+        if(navigatorPath.Count == 0)
+            Debug.LogWarning("Navigator has no valid route.");
+        
+        if(specialistPath.Count == 0)
+            Debug.LogWarning("Terrain Specialist has no valid route");
 
         return navigatorPath.Count > 0 && specialistPath.Count > 0;
     }
