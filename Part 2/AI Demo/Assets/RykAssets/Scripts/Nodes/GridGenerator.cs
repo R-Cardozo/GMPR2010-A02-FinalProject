@@ -22,4 +22,13 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] private int maxAttempts; // Max time paths can be recalculated
 
     #endregion
+    
+    #region Unity Methods
+
+    private void Start()
+    {
+        GenerateGrid();
+    }
+
+    #endregion
 }
