@@ -21,6 +21,9 @@ public class AgentStateUI : MonoBehaviour
         if(controller == null)
             return;
         
+        if(agentNameText != null)
+            agentNameText.text = controller.name;
+        
         if(currentStateText != null)
             currentStateText.text = controller.CurrentState.ToString();
     }
