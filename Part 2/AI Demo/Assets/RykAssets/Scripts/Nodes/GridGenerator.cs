@@ -100,6 +100,28 @@ public class GridGenerator : MonoBehaviour
     
     #region Private Methods
 
+    // Regenerate tile if not walkable
+    private void EnsureWalkability(Vector2Int coordinate, List<GridNode> generatedNodes)
+    {
+        int nodeIndex = coordinate.y * pathGrid.GridWidth + coordinate.x;
+
+        GridNode currentNode = generatedNodes[nodeIndex];
+
+        if(currentNode.IsWalkable)
+            return;
+        
+        // Iterate through available walkable terrain
+        List<GameObject> walkableTerrain = new List<GameObject>();
+
+        foreach(GameObject terrain in availableTerrain)
+        {
+            GridNode terrainNode = terrain.GetComponent<GridNode>();
+
+            if(terrainNode != null && terrainNode.IsWalkable)
+                walkableTerrain.Add(terrain);
+        }
+    }
+
     private bool HasValidRoutes()
     {
         GridNode navigatorNode = pathGrid.WorldToNode(navigatorStart.position);
