@@ -73,5 +73,12 @@ public class AgentController : MonoBehaviour
         EnterState(AgentState.Idle);
     }
 
+    // Upon game over, return agent to its original position
+    public void Respawn(Vector3 spawnPosition)
+    {
+        agentMovement.Respawn(spawnPosition);
+        EnterState(AgentState.Idle);
+    }
+
     #endregion
 }
