@@ -167,7 +167,7 @@ public class AgentController : MonoBehaviour
             return;
         }
 
-        EnterState(FollowingPath);
+        EnterState(AgentState.FollowingPath);
     }
 
     #endregion
