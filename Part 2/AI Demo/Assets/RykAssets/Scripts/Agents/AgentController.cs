@@ -55,4 +55,15 @@ public class AgentController : MonoBehaviour
     }
 
     #endregion
+    
+    #region Public Methods
+
+    // Begin navigation after grid has been generated
+    public void StartNavigation()
+    {
+        routeChanged = false;
+        EnterState(AgentState.CalculatePath);
+    }
+
+    #endregion
 }
