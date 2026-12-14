@@ -1755,6 +1755,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2065247967}
     - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: navigatorMovement
+      value: 
+      objectReference: {fileID: 7152490802760776401}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: specialistMovement
+      value: 
+      objectReference: {fileID: 7152490802760776400}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: terrainSpecialistStart
       value: 
       objectReference: {fileID: 138386178}
@@ -55112,7 +55120,7 @@ MonoBehaviour:
   pathGrid: {fileID: 6808306767478998078}
   prizeLocation: {fileID: 23734776}
   useTerrainCosts: 1
-  moveSpeed: 1.5
+  moveSpeed: 0.75
   pathLine: {fileID: 7152490802760776402}
 --- !u!114 &7152490802760776401
 MonoBehaviour:
@@ -55129,7 +55137,7 @@ MonoBehaviour:
   pathGrid: {fileID: 6808306767478998078}
   prizeLocation: {fileID: 23734776}
   useTerrainCosts: 0
-  moveSpeed: 1.5
+  moveSpeed: 0.75
   pathLine: {fileID: 7152490802760776403}
 --- !u!120 &7152490802760776402
 LineRenderer:
@@ -55157,7 +55165,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: b0642d2a82757d140a40f86ffc3fb988, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -55182,10 +55190,9 @@ LineRenderer:
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.55
+    widthMultiplier: 0.25
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -55203,8 +55210,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.60784316, g: 0.058823533, b: 0.07450981, a: 1}
-      key1: {r: 0.6, g: 0.054901965, b: 0.07058824, a: 1}
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -55267,7 +55274,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 302a0a390d780784a9ac93fe59846936, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -55295,7 +55302,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.55
+    widthMultiplier: 0.25
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -55313,8 +55320,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.13333334, g: 0.40000004, b: 0.6901961, a: 1}
-      key1: {r: 0.13333334, g: 0.40000004, b: 0.6901961, a: 1}
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
