@@ -18,5 +18,8 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] private Transform terrainSpecialistStart;
     [SerializeField] private Transform prizeLocation;
 
+    [Header("Generation Settings")]
+    [SerializeField] private int maxAttempts; // Max time paths can be recalculated
+
     #endregion
 }
