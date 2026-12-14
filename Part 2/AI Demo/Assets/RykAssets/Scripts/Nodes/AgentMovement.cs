@@ -39,4 +39,34 @@ public class AgentMovement : MonoBehaviour
     }
 
     #endregion
+    
+    #region Public Methods
+
+    public void BeginNavigation()
+    {
+        if(pathGrid == null || prizeLocation == null)
+        {
+            Debug.LogError($"{name} is missing pathfinding references.");
+            return;
+        }
+
+        GridNode startNode = pathGrid.WorldToNode(transform.position);
+        GridNode goalNode = pathGrid.WorldToNode(prizeLocation.position);
+
+        if(startNode == null || goalNode == null)
+        {
+            Debug.LogWarning($"{name} could not find a valid starting or destination node.");
+            return;
+        }
+
+        if(!startNode.IsWalkable || !goalNode.IsWalkable)
+        {
+            Debug.LogWarning($"{name} is an on inaccessible tile, or the prize is inaccessible.");
+            return;
+        }
+
+        currentPath = pathGrid.RunSearch(startNode, goalNode, useTerrainCosts);
+    }
+
+    #endregion
 }
