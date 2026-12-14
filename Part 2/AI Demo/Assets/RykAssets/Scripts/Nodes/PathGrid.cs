@@ -63,17 +63,6 @@ public class PathGrid : MonoBehaviour
 
     #endregion
 
-    #region Unity Methods
-
-    // Configure node coordinates and refresh walkability on Awake
-    private void Awake()
-    {
-        ConfigureNodeCoordinates();
-        RefreshWalkability();
-    }
-
-    #endregion
-
     #region Public Methods
 
     // Convert grid coordinate into it's world-space position
@@ -108,33 +97,6 @@ public class PathGrid : MonoBehaviour
             return null;
         
         return GetNode(coordinate.x, coordinate.y);
-    }
-
-    // Update walkability using current obstacle geometry
-    [ContextMenu("Refresh Walkability")]
-    public void RefreshWalkability()
-    {
-        Vector3 halfExtents = new Vector3(
-            nodeSize * 0.45f,
-            0.5f,
-            nodeSize * 0.45f
-        );
-
-        foreach(GridNode node in nodes)
-        {
-            if(node == null)
-                continue;
-            
-            bool isBlocked = Physics.CheckBox(
-                node.WorldPosition,
-                halfExtents,
-                Quaternion.identity,
-                obstacleMask,
-                QueryTriggerInteraction.Ignore
-            );
-
-            node.IsWalkable = !isBlocked;
-        }
     }
 
     // Return walkable cardinal neighbours of a node
