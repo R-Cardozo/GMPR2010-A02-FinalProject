@@ -25,4 +25,34 @@ public class AgentController : MonoBehaviour
     public Vector3 AgentPosition => transform.position;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void Update()
+    {
+        switch (currentState)
+        {
+            case AgentState.Idle:
+                Idle();
+                break;
+            
+            case AgentState.CalculatePath:
+                CalculatePath();
+                break;
+            
+            case AgentState.FollowingPath:
+                FollowingPath();
+                break;
+            
+            case AgentState.RecalculatePath:
+                RecalculatePath();
+                break;
+            
+            case AgentState.GoalReached:
+                GoalReached();
+                break;
+        }
+    }
+
+    #endregion
 }
