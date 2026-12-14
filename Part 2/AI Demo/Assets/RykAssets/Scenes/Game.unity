@@ -623,7 +623,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 109258304466069344, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
-      propertyPath: gizmoHeight
+      propertyPath: nodes.Array.size
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1781056928657011813, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
@@ -673,8 +673,72 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8931828191632348974, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5319743691797946185}
   m_SourcePrefab: {fileID: 100100000, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+--- !u!4 &5319743691797946182 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6936921412115984294, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5319743691797946183 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8931828191632348974, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5319743691797946184 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 109258304466069344, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5319743691797946183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28e47dfce2b7f064a8373400d5a5e6d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PathGrid
+--- !u!114 &5319743691797946185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5319743691797946183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6240e5fe76dd14fa34fe353b933035, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridGenerator
+  pathGrid: {fileID: 5319743691797946184}
+  gridParent: {fileID: 5319743691797946182}
+  availableTerrain:
+  - {fileID: 730942999676544670, guid: 5add9a4b156e33841b3f55e923c4b57c, type: 3}
+  - {fileID: 3682779285692804888, guid: cbeba6c84c5c017489f9a7a39e441486, type: 3}
+  - {fileID: 8396904932358178125, guid: 398535b259590304dbfaf2c4e0fe0d11, type: 3}
+  - {fileID: 5128610266206149748, guid: f369db5c18fddff4097f024c63f77a96, type: 3}
+  - {fileID: 5205873169814748289, guid: 2c322e5865326484990a7c5b01fde9b9, type: 3}
+  - {fileID: 6248399961323858985, guid: ba3efca0bcec8ef46b415df536fcf790, type: 3}
+  navigatorStart: {fileID: 5319743691797946188}
+  terrainSpecialistStart: {fileID: 5319743691797946187}
+  prizeLocation: {fileID: 5319743691797946186}
+  maxAttempts: 100
+--- !u!4 &5319743691797946186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3821272772522006599, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5319743691797946187 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5209577430108105840, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5319743691797946188 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8696933516534548945, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+  m_PrefabInstance: {fileID: 5319743691797946181}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -121,7 +121,7 @@ GameObject:
   - component: {fileID: 6936921412115984294}
   - component: {fileID: 109258304466069344}
   m_Layer: 0
-  m_Name: PathGrid
+  m_Name: Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -158,7 +158,7 @@ MonoBehaviour:
   gridHeight: 8
   gridOrigin: {fileID: 6137571254116632699}
   nodeSize: 1
-  gizmoHeight: 0.3
+  gizmoHeight: 0
   nodes:
   - {fileID: 6811446456943273616}
   - {fileID: 4523290478367593711}
@@ -224,9 +224,6 @@ MonoBehaviour:
   - {fileID: 6408765544038727082}
   - {fileID: 4052106847698326988}
   - {fileID: 2893133263538805335}
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 8
   pathfinder: {fileID: 2829394505821028388}
 --- !u!1001 &6236237641975999101
 PrefabInstance:
