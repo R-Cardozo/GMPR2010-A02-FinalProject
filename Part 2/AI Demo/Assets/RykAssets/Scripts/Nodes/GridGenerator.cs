@@ -15,6 +15,10 @@ public class GridGenerator : MonoBehaviour
     [Header("Terrain")]
     [SerializeField] private GameObject[] availableTerrain;
 
+    [Header("Agents")]
+    [SerializeField] private AgentMovement navigatorMovement;
+    [SerializeField] private AgentMovement specialistMovement;
+
     [Header("Game Positions")]
     [SerializeField] private Transform navigatorStart;
     [SerializeField] private Transform terrainSpecialistStart;
@@ -72,6 +76,10 @@ public class GridGenerator : MonoBehaviour
         // Generate grid while max allowed attempts haven't been reached
         for(int attempt = 0; attempt < maxAttempts; attempt++)
         {
+            // Prevent agents from following references to tiles being destroyed during regeneration
+            navigatorMovement.StopNavigation();
+            specialistMovement.StopNavigation();
+            
             // Clear grid before each grid generation attempt
             ClearGrid();
 
@@ -125,7 +133,10 @@ public class GridGenerator : MonoBehaviour
             if (HasValidRoutes())
             {
                 Debug.Log("Grid returned successfully!");
-                isGenerating = false;
+
+                navigatorMovement.BeginNavigation();
+                specialistMovement.BeginNavigation();
+                
                 yield break;
             }
         }
