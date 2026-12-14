@@ -35,5 +35,13 @@ public class RuntimeLogUI : MonoBehaviour
         StartCoroutine(ScrollToBottom());
     }
 
+    private IEnumerator ScrollToBottom()
+    {
+        yield return new WaitForEndOfFrame();
+
+        Canvas.ForceUpdateCanvases();
+        scrollRect.verticalNormalizedPosition = 0f;
+    }
+
     #endregion
 }
