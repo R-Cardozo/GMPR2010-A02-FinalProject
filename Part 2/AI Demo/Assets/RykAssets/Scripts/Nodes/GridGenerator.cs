@@ -72,7 +72,7 @@ public class GridGenerator : MonoBehaviour
             winnerText.text = $"Winner: {winner.Value}";
     }
 
-    // Re-generate grid via click of a button
+    // Regenerate grid via click of a button
     public void GenerateGridButton()
     {
         if(isGenerating)
@@ -93,6 +93,10 @@ public class GridGenerator : MonoBehaviour
 
         if(winnerText != null)
             winnerText.text = "Winner: N/A";
+        
+        // Regenerate agents at original starting positions
+        navigatorMovement.Respawn(navigatorStart.position);
+        specialistMovement.Respawn(terrainSpecialistStart.position);
 
         // Throw error if there are missing references
         if(pathGrid == null || availableTerrain.Length == 0)
