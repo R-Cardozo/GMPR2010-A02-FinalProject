@@ -69,6 +69,9 @@ public class PathGrid : MonoBehaviour
     public void InitializeNodes(List<GridNode> generatedNodes)
     {
         nodes = generatedNodes;
+
+        ConfigureNodeCoordinates();
+        ResetSearch();
     }
 
     // Convert grid coordinate into it's world-space position
