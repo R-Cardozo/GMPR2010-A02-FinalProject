@@ -10,10 +10,6 @@ public class AgentMovement : MonoBehaviour
     [SerializeField] private Transform prizeLocation;
     [SerializeField] private bool useTerrainCosts;
 
-    [Header("Game Settings")]
-    [SerializeField] private GridGenerator gridGenerator;
-    [SerializeField] private string agentName;
-
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 1.5f;
 
@@ -29,6 +25,15 @@ public class AgentMovement : MonoBehaviour
     private int currentPathIndex;
     private Vector3 movementOffset;
     private bool isMoving;
+    private bool hasReachedDestination;
+
+    #endregion
+
+    #region Properties
+
+    public bool IsMoving => isMoving;
+    public bool HasReachedDestination => hasReachedDestination;
+    public bool HasValidPath => currentPath.Count > 0;
 
     #endregion
     
@@ -46,21 +51,22 @@ public class AgentMovement : MonoBehaviour
     
     #region Public Methods
 
-    // Respawn agents if there is a winner
+    // Respawn agents if game has ended
     public void Respawn(Vector3 spawnPosition)
     {
         StopNavigation();
         transform.position = spawnPosition;
-
-        currentPathIndex = 0;
     }
 
-    public void BeginNavigation()
+    // Calculate path to prize and begin moving
+    public bool BeginNavigation()
     {
+        StopNavigation();
+
         if(pathGrid == null || prizeLocation == null)
         {
             Debug.LogError($"{name} is missing pathfinding references.");
-            return;
+            return false;
         }
 
         GridNode startNode = pathGrid.WorldToNode(transform.position);
@@ -69,13 +75,13 @@ public class AgentMovement : MonoBehaviour
         if(startNode == null || goalNode == null)
         {
             Debug.LogWarning($"{name} could not find a valid starting or destination node.");
-            return;
+            return false;
         }
 
         if(!startNode.IsWalkable || !goalNode.IsWalkable)
         {
             Debug.LogWarning($"{name} is an on inaccessible tile, or the prize is inaccessible.");
-            return;
+            return false;
         }
 
         currentPath = pathGrid.RunSearch(startNode, goalNode, useTerrainCosts);
@@ -83,37 +89,43 @@ public class AgentMovement : MonoBehaviour
         if(currentPath.Count == 0)
         {
             Debug.LogWarning($"{name} could not find a valid path.");
-            isMoving = false;
-            
-            if(pathLine != null)
-                pathLine.enabled = false;
-            
-            return;
-        }
-
-        if(currentPath.Count == 1)
-        {
-            gridGenerator.AgentReachedPrize(agentName);
-            return;
+            return false;
         }
 
         // Start agent at centre of tile so that movement and path positions line up better with the grid
         movementOffset = new Vector3(0f, transform.position.y - startNode.WorldPosition.y, 0f);
 
-        currentPathIndex = 1;
-
         DisplayPath();
 
-        isMoving = currentPathIndex < currentPath.Count;
+        // Check if agent is already on prize
+        if(currentPath.Count == 1)
+        {
+            hasReachedDestination = true;
+            return true;
+        }
+
+        currentPathIndex = 1;
+        isMoving = true;
+
+        return true;
     }
 
     public void StopNavigation()
     {
         isMoving = false;
+        hasReachedDestination = false;
+        currentPathIndex = 0;
         currentPath.Clear();
 
         if(pathLine != null)
             pathLine.enabled = false;
+    }
+
+    // Called by FSM when agent reaches prize
+    public void ReportGoalReached(GridGenerator gridGenerator, string agentName)
+    {
+        if(gridGenerator != null)
+            gridGenerator.AgentReachedPrize(agentName);
     }
 
     #endregion
@@ -125,7 +137,7 @@ public class AgentMovement : MonoBehaviour
         if(currentPathIndex >= currentPath.Count)
         {
             isMoving = false;
-            gridGenerator.AgentReachedPrize(agentName);
+            hasReachedDestination = true;
             return;
         }
 
@@ -135,6 +147,12 @@ public class AgentMovement : MonoBehaviour
 
         if(Vector3.Distance(transform.position, targetPosition) < 0.01f)
             currentPathIndex++;
+        
+        if(currentPathIndex >= currentPath.Count)
+        {
+            isMoving = false;
+            hasReachedDestination = true;
+        }
     }
 
     private void DisplayPath()
