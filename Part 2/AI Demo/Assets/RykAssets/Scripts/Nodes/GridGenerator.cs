@@ -120,6 +120,28 @@ public class GridGenerator : MonoBehaviour
             if(terrainNode != null && terrainNode.IsWalkable)
                 walkableTerrain.Add(terrain);
         }
+
+        if(walkableTerrain.Count == 0)
+        {
+            Debug.LogError("No walkable terrain prefabs are available.");
+            return;
+        }
+
+        // Replace inaccessible terrain with walkable terrain
+        GameObject selectedTerrain = walkableTerrain[Random.Range(0, walkableTerrain.Count)];
+
+        Vector3 spawnPosition = currentNode.WorldPosition;
+        int randomRotation = Random.Range(0, 4) * 90;
+        Quaternion spawnRotation = Quaternion.Euler(0f, randomRotation, 0f);
+
+        GameObject newTile = Instantiate(selectedTerrain, spawnPosition, spawnRotation, gridParent);
+
+        GridNode newNode = newTile.GetComponent<GridNode>();
+        newNode.SetCoordinate(coordinate);
+
+        generatedNodes[nodeIndex] = newNode;
+
+        Destroy(currentNode.gameObject);
     }
 
     private bool HasValidRoutes()
