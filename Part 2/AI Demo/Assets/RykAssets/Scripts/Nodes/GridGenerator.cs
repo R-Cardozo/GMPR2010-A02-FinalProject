@@ -48,6 +48,8 @@ public class GridGenerator : MonoBehaviour
         {
             // Clear grid before each grid generation attempt
             ClearGrid();
+
+            List<GridNode> generatedNodes = new List<GridNode>();
         }
     }
 
