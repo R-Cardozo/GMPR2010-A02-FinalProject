@@ -50,7 +50,7 @@ public class GridGenerator : MonoBehaviour
         if(isGenerating)
             return;
         
-        Debug.Log("Re-generating grid..");
+        Debug.Log("Generating grid..");
         StartCoroutine(GenerateGrid());
     }
 

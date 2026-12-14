@@ -949,6 +949,18 @@ PrefabInstance:
       propertyPath: prompt
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1103733805332374498, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1103733805332374498, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1103733805332374498, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3006191775713961027, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: _lookingAtText
       value: 
@@ -1571,6 +1583,10 @@ PrefabInstance:
     - target: {fileID: 3850679682650853362, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: m_Name
       value: GridSetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 7367785222833524372, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: gizmoHeight
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
