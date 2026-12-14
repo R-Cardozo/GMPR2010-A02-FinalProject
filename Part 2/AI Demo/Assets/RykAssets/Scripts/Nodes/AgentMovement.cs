@@ -115,5 +115,18 @@ public class AgentMovement : MonoBehaviour
             currentPathIndex++;
     }
 
+    private void DisplayPath()
+    {
+        if(pathLine == null)
+            return;
+        
+        pathLine.positionCount = currentPath.Count;
+
+        for(int i = 0; i < currentPath.Count; i++)
+            pathLine.SetPosition(i, currentPath[i].WorldPosition + movementOffset);
+        
+        pathLine.enabled = true;
+    }
+
     #endregion
 }
