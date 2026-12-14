@@ -1,6 +1,10 @@
 using UnityEngine;
 
-public class AgentState : MonoBehaviour
+public enum AgentState
 {
-    
+    Idle,
+    CalculatePath,
+    FollowingPath,
+    RecalculatePath,
+    GoalReached
 }
