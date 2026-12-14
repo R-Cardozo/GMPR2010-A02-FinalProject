@@ -113,5 +113,27 @@ public class AgentController : MonoBehaviour
         }
     }
 
+    private void CalculatePath()
+    {
+        if(actionPerformed)
+            return;
+        
+        actionPerformed = true;
+        bool pathFound = agentMovement.BeginNavigation();
+
+        if(!pathFound){
+            EnterState(AgentState.Idle);
+            return;
+        }
+
+        if (agentMovement.HasReachedDestination)
+        {
+            EnterState(AgentState.GoalReached);
+            return;
+        }
+
+        EnterState(AgentState.FollowingPath);
+    }
+
     #endregion
 }
