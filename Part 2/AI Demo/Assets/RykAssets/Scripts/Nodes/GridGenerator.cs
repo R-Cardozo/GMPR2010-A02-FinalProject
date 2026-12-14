@@ -94,6 +94,12 @@ public class GridGenerator : MonoBehaviour
         GridNode navigatorNode = pathGrid.WorldToNode(navigatorStart.position);
         GridNode specialistNode = pathGrid.WorldToNode(terrainSpecialistStart.position);
         GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
+
+        if(navigatorNode == null || specialistNode == null || prizeNode == null)
+            return false;
+        
+        List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
+        List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
     }
 
     #endregion
