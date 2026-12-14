@@ -13,5 +13,10 @@ public class GridGenerator : MonoBehaviour
     [Header("Terrain")]
     [SerializeField] private GameObject[] availableTerrain;
 
+    [Header("Game Positions")]
+    [SerializeField] private Transform navigatorStart;
+    [SerializeField] private Transform terrainSpecialistStart;
+    [SerializeField] private Transform prizeLocation;
+
     #endregion
 }
