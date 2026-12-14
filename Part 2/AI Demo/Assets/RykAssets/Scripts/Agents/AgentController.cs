@@ -170,5 +170,14 @@ public class AgentController : MonoBehaviour
         EnterState(AgentState.FollowingPath);
     }
 
+    private void GoalReached()
+    {
+        if(actionPerformed)
+            return;
+        
+        actionPerformed = true;
+        agentMovement.ReportGoalReached(gridGenerator, agentName);
+    }
+
     #endregion
 }
