@@ -43,7 +43,12 @@ public class GridGenerator : MonoBehaviour
             return;
         }
 
-        for(int attempt)
+        // Generate grid while max allowed attempts haven't been reached
+        for(int attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            // Clear grid before each grid generation attempt
+            ClearGrid();
+        }
     }
 
     #endregion
