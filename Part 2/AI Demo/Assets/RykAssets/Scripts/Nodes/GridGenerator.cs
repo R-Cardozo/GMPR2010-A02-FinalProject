@@ -18,6 +18,7 @@ public class GridGenerator : MonoBehaviour
     [Header("Game Positions")]
     [SerializeField] private Transform navigatorStart;
     [SerializeField] private Transform terrainSpecialistStart;
+    [SerializeField] private Transform saboteurStart;
     [SerializeField] private Transform prizeLocation;
 
     [Header("Generation Settings")]
@@ -88,10 +89,12 @@ public class GridGenerator : MonoBehaviour
             // Ensure starting positions of agents and prize are on walkable terrain
             Vector2Int navigatorCoordinate = pathGrid.WorldToCoordinate(navigatorStart.position);
             Vector2Int specialistCoordinate = pathGrid.WorldToCoordinate(terrainSpecialistStart.position);
+            Vector2Int saboteurCoordinate = pathGrid.WorldToCoordinate(saboteurStart.position);
             Vector2Int prizeCoordinate = pathGrid.WorldToCoordinate(prizeLocation.position);
 
             EnsureWalkableTile(navigatorCoordinate, generatedNodes);
             EnsureWalkableTile(specialistCoordinate, generatedNodes);
+            EnsureWalkableTile(saboteurCoordinate, generatedNodes);
             EnsureWalkableTile(prizeCoordinate, generatedNodes);
 
             pathGrid.InitializeNodes(generatedNodes);
@@ -158,9 +161,10 @@ public class GridGenerator : MonoBehaviour
     {
         GridNode navigatorNode = pathGrid.WorldToNode(navigatorStart.position);
         GridNode specialistNode = pathGrid.WorldToNode(terrainSpecialistStart.position);
+        GridNode saboteurNode = pathGrid.WorldToNode(saboteurStart.position);
         GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
 
-        if(navigatorNode == null || specialistNode == null || prizeNode == null)
+        if(navigatorNode == null || specialistNode == null || saboteurNode == null || prizeNode == null)
         {
             Debug.LogWarning("An agent/prize is outside of the grid.");
             return false;
@@ -177,6 +181,13 @@ public class GridGenerator : MonoBehaviour
         if (!specialistNode.IsWalkable)
         {
             Debug.LogWarning("Terrain Specialist is on an inaccessible tile.");
+            return false;
+        }
+
+        // Check if saboteur is on a tile that is walkable
+        if (!saboteurNode.IsWalkable)
+        {
+            Debug.LogWarning("Saboteur is on an inaccessible tile.");
             return false;
         }
 
