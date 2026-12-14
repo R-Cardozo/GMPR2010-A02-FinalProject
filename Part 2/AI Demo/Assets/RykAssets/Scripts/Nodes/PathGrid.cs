@@ -16,7 +16,6 @@ public class PathGrid : MonoBehaviour
     [SerializeField] private List<GridNode> nodes = new List<GridNode>();
 
     [Header("Pathfinding Settings")]
-    [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private AStarPathfinder pathfinder;
 
     #endregion
