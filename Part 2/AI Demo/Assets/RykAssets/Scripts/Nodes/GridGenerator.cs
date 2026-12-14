@@ -4,5 +4,14 @@ using UnityEngine;
 // Generate 8x8 grid using available terrain
 public class GridGenerator : MonoBehaviour
 {
-    
+    #region Inspector Variables
+
+    [Header("Grid Settings")]
+    [SerializeField] private PathGrid pathGrid;
+    [SerializeField] private Transform gridParent;
+
+    [Header("Terrain")]
+    [SerializeField] private GameObject[] availableTerrain;
+
+    #endregion
 }
