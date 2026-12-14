@@ -1,12 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using TMPro;
 
 // Generate 8x8 grid using available terrain
 public class GridGenerator : MonoBehaviour
 {
     #region Inspector Variables
+
+    [Header("UI Settings")]
+    [SerializeField] private TMP_Text winnerText;
+    [SerializeField] private StringVariable winner;
 
     [Header("Grid Settings")]
     [SerializeField] private PathGrid pathGrid;
@@ -35,6 +39,9 @@ public class GridGenerator : MonoBehaviour
     // Prevent multiple generations at once by checking bool value
     private bool isGenerating;
 
+    // Check when game is over to display winner on UI
+    private bool gameOver;
+
     #endregion
     
     #region Unity Methods
@@ -47,6 +54,23 @@ public class GridGenerator : MonoBehaviour
     #endregion
     
     #region Public Methods
+
+    // Display winner when prize reached
+    public void AgentReachedPrize(string winningAgent)
+    {
+        if(gameOver)
+            return;
+        
+        gameOver = true;
+
+        navigatorMovement.StopNavigation();
+        specialistMovement.StopNavigation();
+
+        winner.Value = winningAgent;
+
+        if(winningAgent != null)
+            winnerText.text = $"Winner: {winner.Value}";
+    }
 
     // Re-generate grid via click of a button
     public void GenerateGridButton()
