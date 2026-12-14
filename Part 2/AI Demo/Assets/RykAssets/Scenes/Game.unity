@@ -434,6 +434,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &632671283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3472496051637704011, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
+  m_PrefabInstance: {fileID: 7152490802760776397}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &684268770
 Mesh:
   m_ObjectHideFlags: 0
@@ -924,6 +929,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 382589024898570250, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
+      propertyPath: firstSelection
+      value: 
+      objectReference: {fileID: 1316315527}
     - target: {fileID: 515859125182499158, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: prompt
       value: 
@@ -1524,6 +1533,10 @@ PrefabInstance:
       propertyPath: prizeLocation
       value: 
       objectReference: {fileID: 23734776}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: saboteurStart
+      value: 
+      objectReference: {fileID: 632671283}
     - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: navigatorStart
       value: 
