@@ -88,6 +88,11 @@ public class GridGenerator : MonoBehaviour
             yield break;
         
         isGenerating = true;
+        gameOver = false;
+        winner.Value = "";
+
+        if(winnerText != null)
+            winnerText.text = "Winner: N/A";
 
         // Throw error if there are missing references
         if(pathGrid == null || availableTerrain.Length == 0)
