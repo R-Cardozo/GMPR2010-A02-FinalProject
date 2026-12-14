@@ -10,6 +10,10 @@ public class AgentMovement : MonoBehaviour
     [SerializeField] private Transform prizeLocation;
     [SerializeField] private bool useTerrainCosts;
 
+    [Header("Game Settings")]
+    [SerializeField] private GridGenerator gridGenerator;
+    [SerializeField] private string agentName;
+
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 1.5f;
 
@@ -106,7 +110,7 @@ public class AgentMovement : MonoBehaviour
         if(currentPathIndex >= currentPath.Count)
         {
             isMoving = false;
-            Debug.Log($"{name} reached the prize!");
+            gridGenerator.AgentReachedPrize(agentName);
             return;
         }
 
