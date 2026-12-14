@@ -132,8 +132,6 @@ public class PathGrid : MonoBehaviour
             
             node.ResetSearch();
         }
-
-        currentPath.Clear();
     }
 
     // Runs A* using supplied starting and destination nodes
