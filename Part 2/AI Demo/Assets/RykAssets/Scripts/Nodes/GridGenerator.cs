@@ -63,7 +63,14 @@ public class GridGenerator : MonoBehaviour
 
                     Vector3 spawnPosition = pathGrid.GridToWorld(x, y);
 
-                    GameObject tile = Instantiate(selectedTerrain, spawnPosition, Quaternion.identity, gridParent);
+                    // Randomly rotate tiles for more variation during generation
+
+                    int randomRotation = Random.Range(0, 4) * 90; // Multiplying by 90 ensures each tile will be spawned in 90 degree increments
+
+                    Quaternion spawnRotation = Quaternion.Euler(0f, randomRotation, 0f);
+
+                    // Generate tiles
+                    GameObject tile = Instantiate(selectedTerrain, spawnPosition, spawnRotation, gridParent);
 
                     GridNode node = tile.GetComponent<GridNode>();
 
