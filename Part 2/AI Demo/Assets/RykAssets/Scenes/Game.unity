@@ -1586,7 +1586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7367785222833524372, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: gizmoHeight
-      value: 1
+      value: 0.05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
