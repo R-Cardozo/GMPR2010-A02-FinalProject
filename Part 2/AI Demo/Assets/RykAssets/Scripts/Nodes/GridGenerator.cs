@@ -25,24 +25,46 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] private int maxAttempts; // Max time paths can be recalculated
 
     #endregion
+
+    #region Private Variables
+
+    // Prevent multiple generations at once by checking bool value
+    private bool isGenerating;
+
+    #endregion
     
     #region Unity Methods
 
     private void Start()
     {
-        StartCoroutine(GenerateGrid());
+        GenerateGridButton();
     }
 
     #endregion
     
     #region Public Methods
 
+    // Re-generate grid via click of a button
+    public void GenerateGridButton()
+    {
+        if(isGenerating)
+            return;
+        
+        StartCoroutine(GenerateGrid());
+    }
+
     public IEnumerator GenerateGrid()
     {
+        if(isGenerating)
+            yield break;
+        
+        isGenerating = true;
+
         // Throw error if there are missing references
         if(pathGrid == null || availableTerrain.Length == 0)
         {
             Debug.LogError("GridGenerator is missing required references.");
+            isGenerating = false;
             yield break;
         }
 
@@ -102,11 +124,13 @@ public class GridGenerator : MonoBehaviour
             if (HasValidRoutes())
             {
                 Debug.Log("Grid returned successfully!");
+                isGenerating = false;
                 yield break;
             }
         }
 
         Debug.LogError("Could not generate a grid with valid routes.");
+        isGenerating = false;
     }
 
     #endregion
