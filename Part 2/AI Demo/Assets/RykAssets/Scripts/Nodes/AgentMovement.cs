@@ -95,4 +95,22 @@ public class AgentMovement : MonoBehaviour
     }
 
     #endregion
+    
+    #region Private Methods
+
+    private void MoveAlongPath()
+    {
+        if(currentPathIndex >= currentPath.Count)
+        {
+            isMoving = false;
+            Debug.Log($"{name} reached the prize!");
+            return;
+        }
+
+        Vector3 targetPosition = currentPath[currentPathIndex].WorldPosition + movementOffset;
+
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+    }
+
+    #endregion
 }
