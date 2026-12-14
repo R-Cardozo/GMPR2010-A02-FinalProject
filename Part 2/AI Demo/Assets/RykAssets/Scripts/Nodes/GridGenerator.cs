@@ -88,15 +88,21 @@ public class GridGenerator : MonoBehaviour
             yield break;
         
         isGenerating = true;
+
+        // Reset agents to original position only when the game is over,
+        // otherwise keeps agents where they are while regenerating grid
+        if (gameOver)
+        {
+            // Regenerate agents at original starting positions
+            navigatorMovement.Respawn(navigatorStart.position);
+            specialistMovement.Respawn(terrainSpecialistStart.position);
+        }
+
         gameOver = false;
         winner.Value = "";
 
         if(winnerText != null)
             winnerText.text = "Winner: N/A";
-        
-        // Regenerate agents at original starting positions
-        navigatorMovement.Respawn(navigatorStart.position);
-        specialistMovement.Respawn(terrainSpecialistStart.position);
 
         // Throw error if there are missing references
         if(pathGrid == null || availableTerrain.Length == 0)
