@@ -85,5 +85,14 @@ public class AgentMovement : MonoBehaviour
         isMoving = currentPathIndex < currentPath.Count;
     }
 
+    public void StopNavigation()
+    {
+        isMoving = false;
+        currentPath.Clear();
+
+        if(pathLine != null)
+            pathLine.enabled = false;
+    }
+
     #endregion
 }
