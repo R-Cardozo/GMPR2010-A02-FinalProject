@@ -882,7 +882,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1316315530}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5319743691797946185}
+        m_TargetAssemblyTypeName: GridGenerator, Assembly-CSharp
+        m_MethodName: GenerateGridButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1316315530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1477,6 +1489,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1266588177464502249, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
   m_PrefabInstance: {fileID: 7152490802760776397}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5319743691797946185 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+  m_PrefabInstance: {fileID: 6808306767478998077}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6240e5fe76dd14fa34fe353b933035, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridGenerator
 --- !u!1001 &6808306767478998077
 PrefabInstance:
   m_ObjectHideFlags: 0
