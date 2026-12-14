@@ -18,4 +18,11 @@ public class AgentController : MonoBehaviour
     private bool routeChanged;
 
     #endregion
+    
+    #region Properties
+
+    public AgentState CurrentState => currentState;
+    public Vector3 AgentPosition => transform.position;
+
+    #endregion
 }
