@@ -56,6 +56,10 @@ public class GridGenerator : MonoBehaviour
                 for(int x = 0; x < pathGrid.GridWidth; x++)
                 {
                     GameObject selectedTerrain = availableTerrain[Random.Range(0, availableTerrain.Length)];
+
+                    Vector3 spawnPosition = pathGrid.GridToWorld(x, y);
+
+                    GameObject tile = Instantiate(selectedTerrain, spawnPosition, Quaternion.identity, gridParent);
                 }
             }
         }
