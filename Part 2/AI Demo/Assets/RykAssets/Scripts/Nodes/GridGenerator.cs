@@ -60,6 +60,14 @@ public class GridGenerator : MonoBehaviour
                     Vector3 spawnPosition = pathGrid.GridToWorld(x, y);
 
                     GameObject tile = Instantiate(selectedTerrain, spawnPosition, Quaternion.identity, gridParent);
+
+                    GridNode node = tile.GetComponent<GridNode>();
+
+                    if(node == null)
+                    {
+                        Debug.LogError("Terrain prefab is missing its GridNode component.");
+                        return;
+                    }
                 }
             }
         }
