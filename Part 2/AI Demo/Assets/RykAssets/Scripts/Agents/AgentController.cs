@@ -103,5 +103,15 @@ public class AgentController : MonoBehaviour
         Debug.Log($"{agentName} Entered State: {currentState}");
     }
 
+    private void Idle()
+    {
+        // Wait for environment changes/navigation to begin
+        if (routeChanged)
+        {
+            routeChanged = false;
+            EnterState(AgentState.CalculatePath);
+        }
+    }
+
     #endregion
 }
