@@ -26,4 +26,14 @@ public class RuntimeLogUI : MonoBehaviour
     }
 
     #endregion
+    
+    #region Private Methods
+
+    private void HandleLog(string message, string stackTrace, LogType type)
+    {
+        logText.text += message + "\n";
+        StartCoroutine(ScrollToBottom());
+    }
+
+    #endregion
 }
