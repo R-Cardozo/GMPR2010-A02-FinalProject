@@ -74,6 +74,15 @@ public class AgentMovement : MonoBehaviour
             pathLine.enabled = false;
             return;
         }
+
+        // Preserve agent's height and position offset above starting tile
+        movementOffset = transform.position - startNode.WorldPosition;
+
+        currentPathIndex = 1;
+
+        DisplayPath();
+
+        isMoving = currentPathIndex < currentPath.Count;
     }
 
     #endregion
