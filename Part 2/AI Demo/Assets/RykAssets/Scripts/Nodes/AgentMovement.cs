@@ -46,6 +46,15 @@ public class AgentMovement : MonoBehaviour
     
     #region Public Methods
 
+    // Respawn agents if there is a winner
+    public void Respawn(Vector3 spawnPosition)
+    {
+        StopNavigation();
+        transform.position = spawnPosition;
+
+        currentPathIndex = 0;
+    }
+
     public void BeginNavigation()
     {
         if(pathGrid == null || prizeLocation == null)

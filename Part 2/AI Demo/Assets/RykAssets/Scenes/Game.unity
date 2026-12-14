@@ -2421,9 +2421,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: winner
+      value: 
+      objectReference: {fileID: 11400000, guid: d19e4c967f206a8469397dbc04fe689f, type: 2}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: gridParent
       value: 
       objectReference: {fileID: 1634278364}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: winnerText
+      value: 
+      objectReference: {fileID: 1593949790}
     - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: maxAttempts
       value: 5
@@ -55814,6 +55822,8 @@ MonoBehaviour:
   pathGrid: {fileID: 6808306767478998078}
   prizeLocation: {fileID: 23734776}
   useTerrainCosts: 1
+  gridGenerator: {fileID: 5319743691797946185}
+  agentName: Terrain Specialist
   moveSpeed: 0.75
   pathLine: {fileID: 7152490802760776402}
 --- !u!114 &7152490802760776401
@@ -55831,6 +55841,8 @@ MonoBehaviour:
   pathGrid: {fileID: 6808306767478998078}
   prizeLocation: {fileID: 23734776}
   useTerrainCosts: 0
+  gridGenerator: {fileID: 5319743691797946185}
+  agentName: Navigator
   moveSpeed: 0.75
   pathLine: {fileID: 7152490802760776403}
 --- !u!120 &7152490802760776402
