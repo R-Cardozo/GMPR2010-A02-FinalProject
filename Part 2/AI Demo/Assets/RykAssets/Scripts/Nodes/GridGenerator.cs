@@ -72,7 +72,17 @@ public class GridGenerator : MonoBehaviour
                     generatedNodes.Add(node);
                 }
             }
+
+            pathGrid.InitializeNodes(generatedNodes);
+
+            if (HasValidRoutes())
+            {
+                Debug.Log("Grid returned successfully!");
+                return;
+            }
         }
+
+        Debug.LogError("Could not generate a grid with valid routes.");
     }
 
     #endregion
