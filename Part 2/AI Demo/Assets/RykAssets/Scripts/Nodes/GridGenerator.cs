@@ -50,6 +50,14 @@ public class GridGenerator : MonoBehaviour
             ClearGrid();
 
             List<GridNode> generatedNodes = new List<GridNode>();
+
+            for(int y = 0; y < pathGrid.GridHeight; y++)
+            {
+                for(int x = 0; x < pathGrid.GridWidth; x++)
+                {
+                    GameObject selectedTerrain = availableTerrain[Random.Range(0, availableTerrain.Length)];
+                }
+            }
         }
     }
 
