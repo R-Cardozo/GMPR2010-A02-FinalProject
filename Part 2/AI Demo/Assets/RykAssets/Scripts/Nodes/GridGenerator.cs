@@ -100,6 +100,8 @@ public class GridGenerator : MonoBehaviour
         
         List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
         List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
+
+        return navigatorPath.Count > 0 && specialistPath.Count > 0;
     }
 
     #endregion
