@@ -36,7 +36,11 @@ public class GridGenerator : MonoBehaviour
 
     public void GenerateGrid()
     {
-        
+        if(pathGrid == null || availableTerrain.Length == 0)
+        {
+            Debug.LogError("GridGenerator is missing required references.");
+            return;
+        }
     }
 
     #endregion
