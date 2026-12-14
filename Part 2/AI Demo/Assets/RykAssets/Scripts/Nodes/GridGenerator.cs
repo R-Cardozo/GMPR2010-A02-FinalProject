@@ -31,4 +31,13 @@ public class GridGenerator : MonoBehaviour
     }
 
     #endregion
+    
+    #region Public Methods
+
+    public void GenerateGrid()
+    {
+        
+    }
+
+    #endregion
 }
