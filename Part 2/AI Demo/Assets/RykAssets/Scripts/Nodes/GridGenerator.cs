@@ -136,6 +136,8 @@ public class GridGenerator : MonoBehaviour
 
                 navigatorMovement.BeginNavigation();
                 specialistMovement.BeginNavigation();
+
+                isGenerating = false;
                 
                 yield break;
             }
