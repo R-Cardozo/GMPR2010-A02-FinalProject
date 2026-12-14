@@ -149,6 +149,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1209636215}
+  - {fileID: 1634278364}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &616961235
@@ -614,6 +615,37 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1634278363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1634278364}
+  m_Layer: 0
+  m_Name: GeneratedGrid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1634278364
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634278363}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.53929, y: 0.05, z: 3.97153}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 500631618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &5319743691797946181
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -670,6 +702,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4977532199442308466, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4977532199442308466, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -678,11 +718,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5319743691797946185}
   m_SourcePrefab: {fileID: 100100000, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
---- !u!4 &5319743691797946182 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6936921412115984294, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
-  m_PrefabInstance: {fileID: 5319743691797946181}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5319743691797946183 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8931828191632348974, guid: 98687bf44a7156047be5f9f3ed35f5bd, type: 3}
@@ -712,7 +747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridGenerator
   pathGrid: {fileID: 5319743691797946184}
-  gridParent: {fileID: 5319743691797946182}
+  gridParent: {fileID: 1634278364}
   availableTerrain:
   - {fileID: 730942999676544670, guid: 5add9a4b156e33841b3f55e923c4b57c, type: 3}
   - {fileID: 3682779285692804888, guid: cbeba6c84c5c017489f9a7a39e441486, type: 3}

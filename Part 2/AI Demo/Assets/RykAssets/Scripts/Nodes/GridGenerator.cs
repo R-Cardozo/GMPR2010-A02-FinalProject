@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,20 +28,20 @@ public class GridGenerator : MonoBehaviour
 
     private void Start()
     {
-        GenerateGrid();
+        StartCoroutine(GenerateGrid());
     }
 
     #endregion
     
     #region Public Methods
 
-    public void GenerateGrid()
+    public IEnumerator GenerateGrid()
     {
         // Throw error if there are missing references
         if(pathGrid == null || availableTerrain.Length == 0)
         {
             Debug.LogError("GridGenerator is missing required references.");
-            return;
+            yield break;
         }
 
         // Generate grid while max allowed attempts haven't been reached
@@ -48,6 +49,9 @@ public class GridGenerator : MonoBehaviour
         {
             // Clear grid before each grid generation attempt
             ClearGrid();
+
+            // Wait for Unity to destroy previous grid before continuing with grid generation
+            yield return null;
 
             List<GridNode> generatedNodes = new List<GridNode>();
 
@@ -66,7 +70,7 @@ public class GridGenerator : MonoBehaviour
                     if(node == null)
                     {
                         Debug.LogError("Terrain prefab is missing its GridNode component.");
-                        return;
+                        yield break;
                     }
 
                     generatedNodes.Add(node);
@@ -78,7 +82,7 @@ public class GridGenerator : MonoBehaviour
             if (HasValidRoutes())
             {
                 Debug.Log("Grid returned successfully!");
-                return;
+                yield break;
             }
         }
 
