@@ -65,6 +65,12 @@ public class PathGrid : MonoBehaviour
 
     #region Public Methods
 
+    // Initialize grid using nodes created by GridGenerator
+    public void InitializeNodes(List<GridNode> generatedNodes)
+    {
+        nodes = generatedNodes;
+    }
+
     // Convert grid coordinate into it's world-space position
     public Vector3 GridToWorld(int gridX, int gridY)
     {
