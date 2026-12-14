@@ -1502,11 +1502,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2746339180600402606, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -65.1
+      value: -65.099976
       objectReference: {fileID: 0}
     - target: {fileID: 2746339180600402606, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.4
+      value: 10.400024
       objectReference: {fileID: 0}
     - target: {fileID: 3006191775713961027, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: _lookingAtText
@@ -2286,6 +2286,10 @@ PrefabInstance:
       propertyPath: gridParent
       value: 
       objectReference: {fileID: 1634278364}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: maxAttempts
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: prizeLocation
       value: 
