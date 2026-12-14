@@ -13,6 +13,7 @@ public class AgentMovement : MonoBehaviour
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 1.5f;
 
+    // Visualize path while in demo
     [Header("Path Visualization")]
     [SerializeField] private LineRenderer pathLine;
 
