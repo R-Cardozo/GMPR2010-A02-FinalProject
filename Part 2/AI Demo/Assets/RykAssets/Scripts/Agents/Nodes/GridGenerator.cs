@@ -20,8 +20,8 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] private GameObject[] availableTerrain;
 
     [Header("Agents")]
-    [SerializeField] private AgentMovement navigatorMovement;
-    [SerializeField] private AgentMovement specialistMovement;
+    [SerializeField] private AgentController navigatorController;
+    [SerializeField] private AgentController specialistController;
 
     [Header("Game Positions")]
     [SerializeField] private Transform navigatorStart;
@@ -63,10 +63,11 @@ public class GridGenerator : MonoBehaviour
         
         gameOver = true;
 
-        navigatorMovement.StopNavigation();
-        specialistMovement.StopNavigation();
+        navigatorController.StopNavigation();
+        specialistController.StopNavigation();
 
-        winner.Value = winningAgent;
+        if(winner != null)
+            winner.Value = winningAgent;
 
         if(winnerText != null)
             winnerText.text = $"Winner: {winner.Value}";
@@ -89,17 +90,22 @@ public class GridGenerator : MonoBehaviour
         
         isGenerating = true;
 
+        // Remember if previous game was over
+        bool wasGameOver = gameOver;
+
         // Reset agents to original position only when the game is over,
         // otherwise keeps agents where they are while regenerating grid
-        if (gameOver)
+        if (wasGameOver)
         {
             // Regenerate agents at original starting positions
-            navigatorMovement.Respawn(navigatorStart.position);
-            specialistMovement.Respawn(terrainSpecialistStart.position);
+            navigatorController.Respawn(navigatorStart.position);
+            specialistController.Respawn(terrainSpecialistStart.position);
         }
 
         gameOver = false;
-        winner.Value = "";
+
+        if(winner != null)
+            winner.Value = "";
 
         if(winnerText != null)
             winnerText.text = "Winner: N/A";
@@ -116,8 +122,8 @@ public class GridGenerator : MonoBehaviour
         for(int attempt = 0; attempt < maxAttempts; attempt++)
         {
             // Prevent agents from following references to tiles being destroyed during regeneration
-            navigatorMovement.StopNavigation();
-            specialistMovement.StopNavigation();
+            navigatorController.StopNavigation();
+            specialistController.StopNavigation();
             
             // Clear grid before each grid generation attempt
             ClearGrid();
@@ -158,8 +164,8 @@ public class GridGenerator : MonoBehaviour
             }
 
             // Ensure starting positions of agents and prize are on walkable terrain
-            Vector2Int navigatorCoordinate = pathGrid.WorldToCoordinate(navigatorStart.position);
-            Vector2Int specialistCoordinate = pathGrid.WorldToCoordinate(terrainSpecialistStart.position);
+            Vector2Int navigatorCoordinate = pathGrid.WorldToCoordinate(navigatorController.AgentPosition);
+            Vector2Int specialistCoordinate = pathGrid.WorldToCoordinate(specialistController.AgentPosition);
             Vector2Int saboteurCoordinate = pathGrid.WorldToCoordinate(saboteurStart.position);
             Vector2Int prizeCoordinate = pathGrid.WorldToCoordinate(prizeLocation.position);
 
@@ -174,8 +180,8 @@ public class GridGenerator : MonoBehaviour
             {
                 Debug.Log("Grid returned successfully!");
 
-                navigatorMovement.BeginNavigation();
-                specialistMovement.BeginNavigation();
+                navigatorController.StartNavigation();
+                specialistController.StartNavigation();
 
                 isGenerating = false;
                 
@@ -194,6 +200,12 @@ public class GridGenerator : MonoBehaviour
     // Regenerate tile if not walkable
     private void EnsureWalkableTile(Vector2Int coordinate, List<GridNode> generatedNodes)
     {
+        if(coordinate.x < 0 || coordinate.x >= pathGrid.GridWidth || coordinate.y < 0 || coordinate.y >= pathGrid.GridHeight)
+        {
+            Debug.LogWarning("An agent/prize is outside of the grid.");
+            return;
+        }
+
         int nodeIndex = coordinate.y * pathGrid.GridWidth + coordinate.x;
 
         GridNode currentNode = generatedNodes[nodeIndex];
@@ -237,8 +249,8 @@ public class GridGenerator : MonoBehaviour
 
     private bool HasValidRoutes()
     {
-        GridNode navigatorNode = pathGrid.WorldToNode(navigatorStart.position);
-        GridNode specialistNode = pathGrid.WorldToNode(terrainSpecialistStart.position);
+        GridNode navigatorNode = pathGrid.WorldToNode(navigatorController.AgentPosition);
+        GridNode specialistNode = pathGrid.WorldToNode(specialistController.AgentPosition);
         GridNode saboteurNode = pathGrid.WorldToNode(saboteurStart.position);
         GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
 
