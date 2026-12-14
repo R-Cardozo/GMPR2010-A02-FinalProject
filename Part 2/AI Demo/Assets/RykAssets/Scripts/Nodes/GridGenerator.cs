@@ -86,4 +86,15 @@ public class GridGenerator : MonoBehaviour
     }
 
     #endregion
+    
+    #region Private Methods
+
+    private bool HasValidRoutes()
+    {
+        GridNode navigatorNode = pathGrid.WorldToNode(navigatorStart.position);
+        GridNode specialistNode = pathGrid.WorldToNode(terrainSpecialistStart.position);
+        GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
+    }
+
+    #endregion
 }
