@@ -91,6 +91,12 @@ public class AgentMovement : MonoBehaviour
             return;
         }
 
+        if(currentPath.Count == 1)
+        {
+            gridGenerator.AgentReachedPrize(agentName);
+            return;
+        }
+
         // Start agent at centre of tile so that movement and path positions line up better with the grid
         movementOffset = new Vector3(0f, transform.position.y - startNode.WorldPosition.y, 0f);
 
