@@ -110,6 +110,9 @@ public class AgentMovement : MonoBehaviour
         Vector3 targetPosition = currentPath[currentPathIndex].WorldPosition + movementOffset;
 
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+
+        if(Vector3.Distance(transform.position, targetPosition) < 0.01f)
+            currentPathIndex++;
     }
 
     #endregion
