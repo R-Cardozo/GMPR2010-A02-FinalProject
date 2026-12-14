@@ -1297,7 +1297,7 @@ PrefabInstance:
       objectReference: {fileID: 1445463180}
     - target: {fileID: 525998105202213955, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_VersionIndex
-      value: 164
+      value: 218
       objectReference: {fileID: 0}
     - target: {fileID: 719874093348638620, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_Mesh
@@ -1307,6 +1307,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 684268770}
+    - target: {fileID: 1266588177464502249, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1266588177464502249, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2938622960636352123, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1317,7 +1325,7 @@ PrefabInstance:
       objectReference: {fileID: 684268770}
     - target: {fileID: 3786595346408581661, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_VersionIndex
-      value: 164
+      value: 218
       objectReference: {fileID: 0}
     - target: {fileID: 4707400905124051667, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_Mesh
@@ -1381,7 +1389,7 @@ PrefabInstance:
       objectReference: {fileID: 1185544711}
     - target: {fileID: 8720458879793073358, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_VersionIndex
-      value: 164
+      value: 218
       objectReference: {fileID: 0}
     - target: {fileID: 9074547700412806096, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_Mesh
@@ -1389,7 +1397,7 @@ PrefabInstance:
       objectReference: {fileID: 20659340}
     - target: {fileID: 9074547700412806096, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_VersionIndex
-      value: 164
+      value: 218
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
