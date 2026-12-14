@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // Generate 8x8 grid using available terrain
@@ -84,6 +85,15 @@ public class GridGenerator : MonoBehaviour
                 }
             }
 
+            // Ensure starting positions of agents and prize are on walkable terrain
+            Vector2Int navigatorCoordinate = pathGrid.WorldToCoordinate(navigatorStart.position);
+            Vector2Int specialistCoordinate = pathGrid.WorldToCoordinate(terrainSpecialistStart.position);
+            Vector2Int prizeCoordinate = pathGrid.WorldToCoordinate(prizeLocation.position);
+
+            EnsureWalkableTile(navigatorCoordinate, generatedNodes);
+            EnsureWalkableTile(specialistCoordinate, generatedNodes);
+            EnsureWalkableTile(prizeCoordinate, generatedNodes);
+
             pathGrid.InitializeNodes(generatedNodes);
 
             if (HasValidRoutes())
@@ -101,7 +111,7 @@ public class GridGenerator : MonoBehaviour
     #region Private Methods
 
     // Regenerate tile if not walkable
-    private void EnsureWalkability(Vector2Int coordinate, List<GridNode> generatedNodes)
+    private void EnsureWalkableTile(Vector2Int coordinate, List<GridNode> generatedNodes)
     {
         int nodeIndex = coordinate.y * pathGrid.GridWidth + coordinate.x;
 
