@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
 
@@ -18,6 +19,9 @@ public class GridGenerator : MonoBehaviour
 
     [Header("Terrain")]
     [SerializeField] private GameObject[] availableTerrain;
+
+    [Header("Terrain Accessibility")]
+    [SerializeField] private List<TerrainAccessibilitySettings> terrainSettings;
 
     [Header("Agents")]
     [SerializeField] private AgentController navigatorController;
