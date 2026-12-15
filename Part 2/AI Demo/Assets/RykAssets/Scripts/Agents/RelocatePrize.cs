@@ -82,17 +82,19 @@ public class RelocatePrize : MonoBehaviour
 
         if (isRelocating)
         {
-            // Temporarily pause navigation agents
+            // Temporarily pause navigation agents and saboteur
             navigatorController.StopNavigation();
             specialistController.StopNavigation();
+            saboteurController.SetPaused(true);
 
             Debug.Log("Select a new tile for the prize.");
         }
         else
         {
-            // Resume navigation agents
+            // Resume navigation agents and saboteur
             navigatorController.StartNavigation();
             specialistController.StartNavigation();
+            saboteurController.SetPaused(false);
 
             Debug.Log("Prize relocation cancelled.");
         }
@@ -132,9 +134,10 @@ public class RelocatePrize : MonoBehaviour
         // Exit relocation mode
         isRelocating = false;
 
-        // Notify navigation agents of environment change
+        // Resume navigation agents and saboteur
         navigatorController.StartNavigation();
         specialistController.StartNavigation();
+        saboteurController.SetPaused(false);
 
         Debug.Log("Prize Relocated!");
     }
