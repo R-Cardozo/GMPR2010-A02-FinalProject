@@ -110,5 +110,19 @@ public class SaboteurController : MonoBehaviour
             nextEvaluationTime = Time.time + retryInterval;
     }
 
+    private void SelectTile()
+    {
+        if(actionPerformed)
+            return;
+        
+        actionPerformed = true;
+
+        if(eligibleTiles.Count == 0)
+        {
+            EnterState(SaboteurState.EvaluateGrid);
+            return;
+        }
+    }
+
     #endregion
 }
