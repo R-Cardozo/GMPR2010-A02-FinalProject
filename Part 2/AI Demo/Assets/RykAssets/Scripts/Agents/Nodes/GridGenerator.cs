@@ -248,6 +248,9 @@ public class GridGenerator : MonoBehaviour
 
             pathGrid.InitializeNodes(generatedNodes);
 
+            // Apply terrain accessibility settings
+            ApplyTerrainAccessibility();
+
             // Generate new randomized prize location only when game is over
             if(wasGameOver || !hasGeneratedGrid)
                 GenerateRandomPrizeLocation();
