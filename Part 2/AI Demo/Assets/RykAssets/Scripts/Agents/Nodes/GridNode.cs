@@ -15,10 +15,8 @@ public class GridNode : MonoBehaviour
 
     // Add visual indication of when a tile is currently accessible
     [Header("Visual Settings")]
-    [SerializeField] private Renderer tileRenderer;
-    [SerializeField] private Color accessibleColour = Color.white;
-    [SerializeField] private Color inaccessibleColour = Color.gray;
-    [SerializeField] private Color sabotagedColour = Color.red;
+    [SerializeField] private GameObject inaccessibleOverlay;
+    [SerializeField] private GameObject sabotagedOverlay;
 
     #endregion
 
@@ -93,6 +91,24 @@ public class GridNode : MonoBehaviour
 
     #endregion
 
+    #region Private Methods
+
+    private void Start()
+    {
+        UpdateVisuals();
+    }
+
+    private void UpdateVisuals()
+    {
+        if(inaccessibleOverlay != null)
+            inaccessibleOverlay.SetActive(!isWalkable && !isSabotaged);
+        
+        if(sabotagedOverlay != null)
+            sabotagedOverlay.SetActive(isSabotaged);
+    }
+
+    #endregion
+
     #region Public Methods
 
     // Assigns grid coordinate calculated by PathGrid
@@ -116,23 +132,6 @@ public class GridNode : MonoBehaviour
         IsOpen = false;
         IsClosed = false;
         Parent = null;
-    }
-
-    #endregion
-
-    #region Private Methods
-
-    private void UpdateVisuals()
-    {
-        if(tileRenderer == null)
-            return;
-        
-        if(isSabotaged)
-            tileRenderer.material.color = sabotagedColour;
-        else if(isWalkable)
-            tileRenderer.material.color = accessibleColour;
-        else
-            tileRenderer.material.color = inaccessibleColour;
     }
 
     #endregion
