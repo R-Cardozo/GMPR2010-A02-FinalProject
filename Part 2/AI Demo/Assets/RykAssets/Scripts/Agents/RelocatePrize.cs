@@ -89,29 +89,9 @@ public class RelocatePrize : MonoBehaviour
         if(!isRelocating)
             return;
         
-        // Only allow mouse selection
-        if(Mouse.current == null || !Mouse.current.leftButton.isPressed)
-            return;
-        
-        // Ignore clicks on UI
-        if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return;
-        
-        // Get mouse position
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
-
-        // Cast ray from the camera
-        Ray ray = gameCamera.ScreenPointToRay(mousePosition);
-
-        if(Physics.Raycast(ray, out RaycastHit hit, 100f))
-        {
-            GridNode selectedNode = hit.collider.GetComponentInParent<GridNode>();
-
-            if(selectedNode == null)
-                return;
-            
-            MovePrize(selectedNode);
-        }
+        // Store mouse position for processing in Update
+        selectionPosition = Mouse.current.position.ReadValue();
+        tileSelectionPending = true;
     }
 
     private void MovePrize(GridNode selectedNode)
