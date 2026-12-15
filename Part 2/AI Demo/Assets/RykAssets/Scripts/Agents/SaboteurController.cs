@@ -60,4 +60,16 @@ public class SaboteurController : MonoBehaviour
     }
 
     #endregion
+    
+    #region FSM Methods
+
+    private void EnterState(SaboteurState newState)
+    {
+        currentState = newState;
+        actionPerformed = false;
+
+        Debug.Log($"Saboteur Entered State: {currentState}");
+    }
+
+    #endregion
 }
