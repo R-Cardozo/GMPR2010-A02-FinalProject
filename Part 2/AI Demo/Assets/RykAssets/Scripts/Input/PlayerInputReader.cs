@@ -33,7 +33,7 @@ public class PlayerInputReader : ScriptableObject
         _controls.Player.Move.canceled += HandleMove;
         _controls.Player.Interact.performed += HandleInteract;
         _controls.Player.Crouch.performed += HandleFire;
-        _controls.Player.SelectTile.performed += HandleSelectTile;
+        _controls.Player.Attack.performed += HandleSelectTile;
         _controls.Player.Enable();
     }
 
@@ -47,7 +47,7 @@ public class PlayerInputReader : ScriptableObject
         _controls.Player.Move.canceled -= HandleMove;
         _controls.Player.Interact.performed -= HandleInteract;
         _controls.Player.Crouch.performed -= HandleFire;
-        _controls.Player.SelectTile.performed -= HandleSelectTile;
+        _controls.Player.Attack.performed -= HandleSelectTile;
         _controls.Player.Disable();
     }
 
