@@ -11,4 +11,9 @@ public class TerrainAccessibilityToggle : MonoBehaviour
     {
         accessibilityToggle.onValueChanged.AddListener(HandleToggleChanged);
     }
+
+    private void OnDisable()
+    {
+        accessibilityToggle.onValueChanged.RemoveListener(HandleToggleChanged);
+    }
 }
