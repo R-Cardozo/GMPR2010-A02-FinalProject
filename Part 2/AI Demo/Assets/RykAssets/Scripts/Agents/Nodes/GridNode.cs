@@ -68,6 +68,20 @@ public class GridNode : MonoBehaviour
         }
     }
 
+    public TerrainType TerrainType => terrainType;
+
+    public bool IsSabotaged
+    {
+        get
+        {
+            return isSabotaged;
+        }
+        set
+        {
+            isSabotaged = value;
+        }
+    }
+
     #endregion
 
     #region Public Methods
