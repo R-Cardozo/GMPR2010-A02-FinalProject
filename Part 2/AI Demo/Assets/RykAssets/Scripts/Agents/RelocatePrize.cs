@@ -56,7 +56,12 @@ public class RelocatePrize : MonoBehaviour
 
         if(Physics.Raycast(ray, out RaycastHit hit, 100f))
         {
-            GridNode selectedNode
+            GridNode selectedNode = hit.collider.GetComponentInParent<GridNode>();
+
+            if(selectedNode == null)
+                return;
+            
+            MovePrize(selectedNode);
         }
     }
 
