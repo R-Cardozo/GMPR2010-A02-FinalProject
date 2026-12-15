@@ -5,6 +5,9 @@ public class SaboteurController : MonoBehaviour
 {
     #region Inspector Variables
 
+    [Header("Agent Settings")]
+    [SerializeField] private string agentName;
+
     [Header("Grid Settings")]
     [SerializeField] private PathGrid pathGrid;
     [SerializeField] private GridGenerator gridGenerator;
@@ -33,6 +36,13 @@ public class SaboteurController : MonoBehaviour
     private float nextEvaluationTime;
 
     private bool actionPerformed;
+
+    #endregion
+    
+    #region Properties
+
+    public SaboteurState CurrentState => currentState;
+    public string AgentName => agentName;
 
     #endregion
     
