@@ -67,6 +67,15 @@ public class GridGenerator : MonoBehaviour
     
     #region Public Methods
 
+    // Set accessibility of terrain
+    public void SetTerrainAccessibility(TerrainAccessibilitySettings settings)
+    {
+        if(pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
+            return;
+        
+        ApplyTerrainAccessibility();
+    }
+
     // Display winner when prize reached
     public void AgentReachedPrize(string winningAgent)
     {
