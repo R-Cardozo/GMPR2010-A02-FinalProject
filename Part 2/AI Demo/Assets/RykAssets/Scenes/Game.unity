@@ -3111,7 +3111,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4.5
+  orthographic size: 4.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -18306,6 +18306,14 @@ PrefabInstance:
     - target: {fileID: 1266588177464502249, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.425
+      objectReference: {fileID: 0}
+    - target: {fileID: 1548419768423906000, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 8.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1548419768423906000, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 8.25
       objectReference: {fileID: 0}
     - target: {fileID: 2682531044187797432, guid: 70fa0a79d68ae1944b4ac6021554e15a, type: 3}
       propertyPath: m_Size.x
