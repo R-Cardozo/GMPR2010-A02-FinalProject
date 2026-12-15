@@ -3,9 +3,12 @@ using UnityEngine.UI;
 
 public class TerrainAccessibilityToggle : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private GridGenerator gridGenerator;
-    [SerializeField] private TerrainAccessibilitySetting setting;
     [SerializeField] private Toggle accessibilityToggle;
+
+    [Header("Terrain")]
+    [SerializeField] private TerrainType terrainType;
 
     private void OnEnable()
     {
@@ -17,8 +20,14 @@ public class TerrainAccessibilityToggle : MonoBehaviour
         accessibilityToggle.onValueChanged.RemoveListener(HandleToggleChanged);
     }
 
+    private void Start()
+    {
+        // Set initial toggle without triggering event
+        accessibilityToggle.SetIsOnWithoutNotify(gridGenerator.GetTerrainAccessibility(terrainType));
+    }
+
     private void HandleToggleChanged(bool accessible)
     {
-        gridGenerator.SetTerrainAccessibility(setting);
+        gridGenerator.SetTerrainAccessibility(terrainType);
     }
 }
