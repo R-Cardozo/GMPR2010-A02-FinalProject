@@ -36,4 +36,19 @@ public class RelocatePrize : MonoBehaviour
     }
 
     #endregion
+    
+    #region Public Methods
+
+    // Enable/disable prize relocation
+    public void StartRelocation()
+    {
+        if(gridGenerator.GameOver)
+            return;
+        
+        isRelocating = !isRelocating;
+
+        Debug.Log(isRelocating ? "Select a tile for the prize." : "Prize relocation cancelled.");
+    }
+
+    #endregion
 }
