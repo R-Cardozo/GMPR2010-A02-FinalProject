@@ -11,11 +11,16 @@ public class RelocatePrize : MonoBehaviour
     [Header("Raycast Settings")]
     [SerializeField] private LayerMask tileLayer;
 
-    [Header("References")]
+    [Header("Grid References")]
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] private PathGrid pathGrid;
+
+    [Header("Agent References")]
     [SerializeField] private AgentController navigatorController;
     [SerializeField] private AgentController specialistController;
+    [SerializeField] private SaboteurController saboteurController;
+
+    [Header("References")]
     [SerializeField] private Transform prizeLocation;
     [SerializeField] private Camera gameCamera;
 
