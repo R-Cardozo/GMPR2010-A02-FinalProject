@@ -48,7 +48,7 @@ public class GridNode : MonoBehaviour
     {
         get
         {
-            return isWalkable;
+            return isWalkable && !isSabotaged;
         }
         set
         {
