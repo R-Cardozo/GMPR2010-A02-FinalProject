@@ -36,6 +36,8 @@ public class GridGenerator : MonoBehaviour
 
     #region Private Variables
 
+    private bool hasGeneratedGrid;
+
     // Prevent multiple generations at once by checking bool value
     private bool isGenerating;
 
@@ -180,12 +182,15 @@ public class GridGenerator : MonoBehaviour
 
             pathGrid.InitializeNodes(generatedNodes);
 
-            // Generates a randomized prize location
-            GenerateRandomPrizeLocation();
+            // Generate new randomized prize location only when game is over
+            if(wasGameOver || !hasGeneratedGrid)
+                GenerateRandomPrizeLocation();
 
             if (HasValidRoutes())
             {
                 Debug.Log("Grid returned successfully!");
+
+                hasGeneratedGrid = true;
 
                 navigatorController.StartNavigation();
                 specialistController.StartNavigation();
