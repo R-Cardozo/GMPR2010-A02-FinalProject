@@ -93,8 +93,12 @@ public class RelocatePrize : MonoBehaviour
             return;
         }
 
+        // Get nodes occupied by both navigation agents
+        GridNode navigatorNode = pathGrid.WorldToNode(navigatorController.AgentPosition);
+        GridNode specialistNode = pathGrid.WorldToNode(specialistController.AgentPosition);
+
         // Prevent placing prize on navigation agents
-        if(pathGrid.WorldToNode(navigatorController.AgentPosition == selectedNode || pathGrid.WorldToNode(specialistController.AgentPosition == selectedNode)))
+        if(navigatorNode == selectedNode || specialistNode == selectedNode)
         {
             Debug.Log("Cannot place the prize on an agent.");
             return;
