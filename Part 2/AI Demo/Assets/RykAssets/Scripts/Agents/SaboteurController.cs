@@ -196,6 +196,9 @@ public class SaboteurController : MonoBehaviour
 
         // Temporarily block candidate tile
         candidate.IsWalkable = false;
+
+        List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
+        List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
     }
 
     #endregion
