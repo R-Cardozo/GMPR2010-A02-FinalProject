@@ -888,6 +888,7 @@ GameObject:
   - component: {fileID: 325178561}
   - component: {fileID: 325178560}
   - component: {fileID: 325178559}
+  - component: {fileID: 325178562}
   m_Layer: 5
   m_Name: RelocatePrize
   m_TagString: Untagged
@@ -997,6 +998,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 325178557}
   m_CullTransparentMesh: 1
+--- !u!114 &325178562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325178557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a279f208b862c14c8a6e8b9b5e43e9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RelocatePrize
+  inputReader: {fileID: 11400000, guid: 2789addd6901af54bbd2d09b41318dec, type: 2}
+  gridGenerator: {fileID: 5319743691797946185}
+  pathGrid: {fileID: 6808306767478998078}
+  navigatorController: {fileID: 7152490802760776411}
+  specialistController: {fileID: 7152490802760776405}
+  prizeLocation: {fileID: 23734776}
+  gameCamera: {fileID: 1482455606}
 --- !u!1 &330708537
 GameObject:
   m_ObjectHideFlags: 0
