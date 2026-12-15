@@ -43,6 +43,12 @@ public class GridGenerator : MonoBehaviour
     private bool gameOver;
 
     #endregion
+
+    #region Public Properties
+
+    public bool GameOver => gameOver;
+
+    #endregion
     
     #region Unity Methods
 
