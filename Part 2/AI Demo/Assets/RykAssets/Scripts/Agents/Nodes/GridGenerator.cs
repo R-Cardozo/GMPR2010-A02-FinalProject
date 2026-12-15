@@ -407,6 +407,9 @@ public class GridGenerator : MonoBehaviour
         
         if(specialistPath.Count == 0)
             Debug.LogWarning("Terrain Specialist has no valid route");
+        
+        Debug.Log($"Navigator Path: {navigatorPath.Count}");
+        Debug.Log($"Specialist Path: {specialistPath.Count}");
 
         return navigatorPath.Count > 0 && specialistPath.Count > 0;
     }
