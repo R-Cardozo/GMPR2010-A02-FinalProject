@@ -98,6 +98,10 @@ public class SaboteurController : MonoBehaviour
             // Prevents saboteur from blocking the prize or occupied tiles
             if(node == navigatorNode || node == specialistNode || node == saboteurNode || node == prizeNode)
                 continue;
+            
+            // Select tiles that preserve both agents' routes
+            if(PreservesValidRoutes(node, navigatorNode, specialistNode, prizeNode))
+                eligibleTiles.Add(node);
         }
     }
 
