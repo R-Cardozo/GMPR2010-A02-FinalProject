@@ -4442,6 +4442,10 @@ PrefabInstance:
       propertyPath: m_HorizontalAlignment
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 4602151443942232762, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 6502b898e46c9db45888613e57c93ad4, type: 3}
     - target: {fileID: 6375166039122430735, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
       propertyPath: m_Name
       value: GameMenu
