@@ -298,7 +298,7 @@ public class GridGenerator : MonoBehaviour
         List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
 
         if(navigatorPath.Count == 0)
-            Debug.LogWarning("Navigator has no valid route.");
+            Debug.LogWarning("Navigator has no valid route. Try regenerating the grid.");
         
         if(specialistPath.Count == 0)
             Debug.LogWarning("Terrain Specialist has no valid route");
