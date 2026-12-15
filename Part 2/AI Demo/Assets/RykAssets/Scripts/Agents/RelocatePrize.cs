@@ -6,6 +6,8 @@ public class RelocatePrize : MonoBehaviour
 {
     #region Inspector Variables
 
+    [SerializeField] private float prizeYOffset = 0.5f;
+
     [Header("Raycast Settings")]
     [SerializeField] private LayerMask tileLayer;
 
@@ -57,7 +59,7 @@ public class RelocatePrize : MonoBehaviour
                 return;
             }
             
-            MovePrize(selectedNode);
+            MovePrize(selectedNode, hit.point.y);
         }
         else
         {
@@ -99,7 +101,7 @@ public class RelocatePrize : MonoBehaviour
     
     #region Private Methods
 
-    private void MovePrize(GridNode selectedNode)
+    private void MovePrize(GridNode selectedNode, float surfaceY)
     {
         // Prevent placing prize on inaccessible/sabotaged tiles
         if (!selectedNode.IsWalkable)
@@ -120,14 +122,18 @@ public class RelocatePrize : MonoBehaviour
         }
 
         // Move prize
-        prizeLocation.position = selectedNode.WorldPosition;
-
-        // Notify navigation agents of environment change
-        navigatorController.NotifyEnvironmentChange();
-        specialistController.NotifyEnvironmentChange();
+        prizeLocation.position = new Vector3(
+            selectedNode.WorldPosition.x,
+            surfaceY + prizeYOffset,
+            selectedNode.WorldPosition.z
+        );
 
         // Exit relocation mode
         isRelocating = false;
+
+        // Notify navigation agents of environment change
+        navigatorController.StartNavigation();
+        specialistController.StartNavigation();
 
         Debug.Log("Prize Relocated!");
     }
