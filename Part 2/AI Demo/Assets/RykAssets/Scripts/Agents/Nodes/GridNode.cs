@@ -4,9 +4,14 @@ public class GridNode : MonoBehaviour
 {
     #region Inspector Variables
 
+    [Header("Node Settings")]
     [SerializeField] private Vector2Int coordinate;
     [SerializeField] private bool isWalkable = true;
     [SerializeField] private int movementCost = 1;
+
+    [Header("Sabotage Settings")]
+    [SerializeField] private TerrainType terrainType;
+    [SerializeField] private bool isSabotaged;
 
     #endregion
 
