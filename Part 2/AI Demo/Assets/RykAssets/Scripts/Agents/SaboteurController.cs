@@ -143,7 +143,7 @@ public class SaboteurController : MonoBehaviour
         }
 
         blockedTile = selectedTile;
-        blockedTile.IsWalkable = false;
+        blockedTile.IsSabotaged = true;
 
         Debug.Log($"Saboteur Blocked Tile: {blockedTile.Coordinate}");
 
@@ -165,7 +165,7 @@ public class SaboteurController : MonoBehaviour
         // Restore temporarily blocked tile
         if(blockedTile != null && blockedTileTimer >= blockedTileDuration)
         {
-            blockedTile.IsWalkable = true;
+            blockedTile.IsSabotaged = false;
 
             Debug.Log($"Saboteur Restored Tile: {blockedTile.Coordinate}");
 
@@ -195,13 +195,13 @@ public class SaboteurController : MonoBehaviour
         List<GridNode> previousPath = new List<GridNode>(pathGrid.CurrentPath);
 
         // Temporarily block candidate tile
-        candidate.IsWalkable = false;
+        candidate.IsSabotaged = true;
 
         List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
         List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
 
         // Restore candidate tile
-        candidate.IsWalkable = true;
+        candidate.IsSabotaged = false;
 
         // Restore previous visualization path
         pathGrid.SetPath(previousPath);
