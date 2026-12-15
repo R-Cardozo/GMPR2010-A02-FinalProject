@@ -112,7 +112,7 @@ public class GridGenerator : MonoBehaviour
         return true;
     }
 
-    // Apply accessibility of terrain
+    // Apply accessibility settings to generated grid
     public void ApplyTerrainAccessibility()
     {
         foreach (GridNode node in pathGrid.Nodes)
@@ -120,14 +120,12 @@ public class GridGenerator : MonoBehaviour
             if(node == null)
                 continue;
             
-            foreach(TerrainAccessibilitySetting setting in terrainSettings)
-            {
-                if(node.TerrainType != setting.terrainType)
-                    continue;
-                
-                node.IsWalkable = setting.alwaysAccessible || setting.accessibilityToggle == null || setting.accessibilityToggle.isOn;
-                break;
-            }
+            TerrainAccessibilitySetting setting = terrainSettings.Find(item => item.terrainType == node.TerrainType);
+
+            if(setting == null)
+                continue;
+            
+            node.IsWalkable = setting.alwaysAccessible || setting.isAccessible;
         }
     }
 
