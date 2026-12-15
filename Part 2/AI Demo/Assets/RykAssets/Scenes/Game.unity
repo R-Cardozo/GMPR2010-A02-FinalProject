@@ -1017,14 +1017,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a279f208b862c14c8a6e8b9b5e43e9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelocatePrize
+  prizeYOffset: 0.5
   tileLayer:
     serializedVersion: 2
     m_Bits: 64
-  inputReader: {fileID: 11400000, guid: 2789addd6901af54bbd2d09b41318dec, type: 2}
   gridGenerator: {fileID: 5319743691797946185}
   pathGrid: {fileID: 6808306767478998078}
   navigatorController: {fileID: 7152490802760776411}
   specialistController: {fileID: 7152490802760776405}
+  saboteurController: {fileID: 1876507365}
   prizeLocation: {fileID: 23734776}
   gameCamera: {fileID: 1482455606}
 --- !u!1 &330708537
