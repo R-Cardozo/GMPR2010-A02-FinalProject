@@ -144,6 +144,17 @@ public class SaboteurController : MonoBehaviour
 
         blockedTile = selectedTile;
         blockedTile.IsWalkable = false;
+
+        Debug.Log($"Saboteur Blocked Tile: {blockedTile.Coordinate}");
+
+        // Notify both navigation agents that their paths may have changed
+        navigatorController.NotifyEnvironmentChange();
+        specialistController.NotifyEnvironmentChange();
+
+        cooldownTimer = 0f;
+        blockedTileTimer = 0f;
+
+        EnterState(SaboteurState.Cooldown);
     }
 
     #endregion
