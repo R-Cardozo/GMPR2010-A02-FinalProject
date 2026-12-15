@@ -80,6 +80,8 @@ public class PlayerInputReader : ScriptableObject
     // Allow player to select tiles
     private void HandleSelectTile(InputAction.CallbackContext context)
     {
-        SelectTileEvent?.Invoke();
+        // Only allow mouse clicks to select tiles
+        if(context.control.device is Mouse)
+            SelectTileEvent?.Invoke();
     }
 }
