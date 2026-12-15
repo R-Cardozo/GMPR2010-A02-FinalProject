@@ -173,14 +173,15 @@ public class GridGenerator : MonoBehaviour
             Vector2Int navigatorCoordinate = pathGrid.WorldToCoordinate(navigatorController.AgentPosition);
             Vector2Int specialistCoordinate = pathGrid.WorldToCoordinate(specialistController.AgentPosition);
             Vector2Int saboteurCoordinate = pathGrid.WorldToCoordinate(saboteurStart.position);
-            Vector2Int prizeCoordinate = pathGrid.WorldToCoordinate(prizeLocation.position);
 
             EnsureWalkableTile(navigatorCoordinate, generatedNodes);
             EnsureWalkableTile(specialistCoordinate, generatedNodes);
             EnsureWalkableTile(saboteurCoordinate, generatedNodes);
-            EnsureWalkableTile(prizeCoordinate, generatedNodes);
 
             pathGrid.InitializeNodes(generatedNodes);
+
+            // Generates a randomized prize location
+            GenerateRandomPrizeLocation();
 
             if (HasValidRoutes())
             {
