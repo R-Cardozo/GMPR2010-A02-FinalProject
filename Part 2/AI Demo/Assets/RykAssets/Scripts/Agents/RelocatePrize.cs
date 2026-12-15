@@ -16,4 +16,10 @@ public class RelocatePrize : MonoBehaviour
     [SerializeField] private Camera gameCamera;
 
     #endregion
+    
+    #region Private Variables
+
+    private bool isRelocating;
+
+    #endregion
 }
