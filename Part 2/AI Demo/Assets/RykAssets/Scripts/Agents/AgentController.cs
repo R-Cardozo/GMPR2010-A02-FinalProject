@@ -14,6 +14,7 @@ public class AgentController : MonoBehaviour
     #region Private Variables
 
     private AgentState currentState = AgentState.Idle;
+    private bool navigationEnabled;
     private bool actionPerformed;
     private bool routeChanged;
 
@@ -62,6 +63,7 @@ public class AgentController : MonoBehaviour
     // Begin navigation after grid has been generated
     public void StartNavigation()
     {
+        navigationEnabled = true;
         routeChanged = false;
         EnterState(AgentState.CalculatePath);
     }
@@ -69,6 +71,7 @@ public class AgentController : MonoBehaviour
     // Stop movement before regenerating grid
     public void StopNavigation()
     {
+        navigationEnabled = false;
         agentMovement.StopNavigation();
         routeChanged = false;
         EnterState(AgentState.Idle);
@@ -84,6 +87,9 @@ public class AgentController : MonoBehaviour
     // Notify FSM that current route may no longer be valid
     public void NotifyEnvironmentChange()
     {
+        if(!navigationEnabled)
+            return;
+
         routeChanged = true;
 
         if(currentState == AgentState.FollowingPath)
