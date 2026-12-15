@@ -276,6 +276,8 @@ MonoBehaviour:
   coordinate: {x: 0, y: 0}
   isWalkable: 1
   movementCost: 4
+  terrainType: 2
+  isSabotaged: 0
   GCost: 0
   HCost: 0
   FCost: 0
