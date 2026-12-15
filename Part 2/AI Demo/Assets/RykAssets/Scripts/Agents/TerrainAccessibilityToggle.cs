@@ -28,6 +28,10 @@ public class TerrainAccessibilityToggle : MonoBehaviour
 
     private void HandleToggleChanged(bool accessible)
     {
-        gridGenerator.SetTerrainAccessibility(terrainType);
+        // Revert toggle if accessibility change is rejected
+        bool accepted = gridGenerator.SetTerrainAccessibility(terrainType, accessible);
+
+        if(!accepted)
+            accessibilityToggle.SetIsOnWithoutNotify(gridGenerator.GetTerrainAccessibility(terrainType));
     }
 }
