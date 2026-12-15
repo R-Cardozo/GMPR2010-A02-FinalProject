@@ -74,6 +74,9 @@ public class GridGenerator : MonoBehaviour
             return;
         
         ApplyTerrainAccessibility();
+
+        navigatorController.NotifyEnvironmentChange();
+        specialistController.NotifyEnvironmentChange();
     }
 
     // Display winner when prize reached
