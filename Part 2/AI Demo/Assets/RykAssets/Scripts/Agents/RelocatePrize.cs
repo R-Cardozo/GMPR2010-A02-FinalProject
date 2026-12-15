@@ -10,7 +10,6 @@ public class RelocatePrize : MonoBehaviour
     [SerializeField] private LayerMask tileLayer;
 
     [Header("References")]
-    [SerializeField] private PlayerInputReader inputReader;
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] private PathGrid pathGrid;
     [SerializeField] private AgentController navigatorController;
@@ -23,39 +22,28 @@ public class RelocatePrize : MonoBehaviour
     #region Private Variables
 
     private bool isRelocating;
-    private bool tileSelectionPending;
-    private Vector2 selectionPosition;
 
     #endregion
     
     #region Unity Methods
 
-    private void OnEnable()
-    {
-        inputReader.SelectTileEvent += HandleTileSelection;
-    }
-
-    private void OnDisable()
-    {
-        inputReader.SelectTileEvent -= HandleTileSelection;
-    }
-
     private void Update()
     {
-        if(!tileSelectionPending)
+        if(!isRelocating)
             return;
         
-        tileSelectionPending = false;
-
-        if(!isRelocating)
+        if(Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
             return;
         
         // Ignore clicks on UI
         if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
         
+        // Get mouse position
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        
         // Cast ray from the camera
-        Ray ray = gameCamera.ScreenPointToRay(selectionPosition);
+        Ray ray = gameCamera.ScreenPointToRay(mousePosition);
 
         if(Physics.Raycast(ray, out RaycastHit hit, 100f, tileLayer))
         {
@@ -110,16 +98,6 @@ public class RelocatePrize : MonoBehaviour
     #endregion
     
     #region Private Methods
-
-    private void HandleTileSelection()
-    {
-        if(!isRelocating)
-            return;
-        
-        // Store mouse position for processing in Update
-        selectionPosition = Mouse.current.position.ReadValue();
-        tileSelectionPending = true;
-    }
 
     private void MovePrize(GridNode selectedNode)
     {
