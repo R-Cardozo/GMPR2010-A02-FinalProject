@@ -7,6 +7,7 @@ public class PlayerInputReader : ScriptableObject
 {
     public event Action InteractEvent;
     public event Action FireEvent;
+    public event Action SelectTileEvent;
     public Vector2 MoveInput { get; private set; }
     public Vector2 LookInput => _controls.Player.Look.ReadValue<Vector2>();
 
@@ -32,6 +33,7 @@ public class PlayerInputReader : ScriptableObject
         _controls.Player.Move.canceled += HandleMove;
         _controls.Player.Interact.performed += HandleInteract;
         _controls.Player.Crouch.performed += HandleFire;
+        _controls.Player.SelectTile.performed += HandleSelectTile;
         _controls.Player.Enable();
     }
 
@@ -45,6 +47,7 @@ public class PlayerInputReader : ScriptableObject
         _controls.Player.Move.canceled -= HandleMove;
         _controls.Player.Interact.performed -= HandleInteract;
         _controls.Player.Crouch.performed -= HandleFire;
+        _controls.Player.SelectTile.performed -= HandleSelectTile;
         _controls.Player.Disable();
     }
 
@@ -72,5 +75,11 @@ public class PlayerInputReader : ScriptableObject
         
         else if(context.control.device is Gamepad)
             GamepadLookInput = context.ReadValue<Vector2>();
+    }
+
+    // Allow player to select tiles
+    private void HandleSelectTile(InputAction.CallbackContext context)
+    {
+        SelectTileEvent?.Invoke();
     }
 }
