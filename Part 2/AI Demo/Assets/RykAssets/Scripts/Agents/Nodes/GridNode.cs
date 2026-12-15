@@ -13,6 +13,13 @@ public class GridNode : MonoBehaviour
     [SerializeField] private TerrainType terrainType;
     [SerializeField] private bool isSabotaged;
 
+    // Add visual indication of when a tile is currently accessible
+    [Header("Visual Settings")]
+    [SerializeField] private Renderer tileRenderer;
+    [SerializeField] private Color accessibleColour = Color.white;
+    [SerializeField] private Color inaccessibleColour = Color.gray;
+    [SerializeField] private Color sabotagedColour = Color.red;
+
     #endregion
 
     #region Public Variables
@@ -53,6 +60,7 @@ public class GridNode : MonoBehaviour
         set
         {
             isWalkable = value;
+            UpdateVisuals();
         }
     }
 
@@ -79,6 +87,7 @@ public class GridNode : MonoBehaviour
         set
         {
             isSabotaged = value;
+            UpdateVisuals();
         }
     }
 
@@ -107,6 +116,23 @@ public class GridNode : MonoBehaviour
         IsOpen = false;
         IsClosed = false;
         Parent = null;
+    }
+
+    #endregion
+
+    #region Private Methods
+
+    private void UpdateVisuals()
+    {
+        if(tileRenderer == null)
+            return;
+        
+        if(isSabotaged)
+            tileRenderer.material.color = sabotagedColour;
+        else if(isWalkable)
+            tileRenderer.material.color = accessibleColour;
+        else
+            tileRenderer.material.color = inaccessibleColour;
     }
 
     #endregion
