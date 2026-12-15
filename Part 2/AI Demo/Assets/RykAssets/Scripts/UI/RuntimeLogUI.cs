@@ -43,16 +43,30 @@ public class RuntimeLogUI : MonoBehaviour
 
     private void HandleLog(string message, string stackTrace, LogType type)
     {
-        logText.text += message + "\n";
-        StartCoroutine(ScrollToBottom());
+        if(logText == null)
+            return;
+        
+        logMessages.Add(message);
+
+        if(logMessages.Count > maxLogLines)
+            logMessages.RemoveAt(0);
+
+        logText.text = string.Join("\n", logMessages);
+
+        if(!isScrolling && scrollRect != null)
+            StartCoroutine(ScrollToBottom());
     }
 
     private IEnumerator ScrollToBottom()
     {
+        isScrolling = true;
+
         yield return new WaitForEndOfFrame();
 
         Canvas.ForceUpdateCanvases();
         scrollRect.verticalNormalizedPosition = 0f;
+
+        isScrolling = false;
     }
 
     #endregion
