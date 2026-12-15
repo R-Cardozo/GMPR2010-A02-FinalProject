@@ -16,4 +16,9 @@ public class TerrainAccessibilityToggle : MonoBehaviour
     {
         accessibilityToggle.onValueChanged.RemoveListener(HandleToggleChanged);
     }
+
+    private void HandleToggleChanged(bool accessible)
+    {
+        gridGenerator.SetTerrainAccessibility(setting);
+    }
 }
