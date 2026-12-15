@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System.Collections.Generic;
+using System;
 
 public class RuntimeLogUI : MonoBehaviour
 {
@@ -10,6 +12,16 @@ public class RuntimeLogUI : MonoBehaviour
     [Header("UI Log")]
     [SerializeField] private TMP_Text logText;
     [SerializeField] private ScrollRect scrollRect;
+
+    [Header("Log Settings")]
+    [SerializeField] private int maxLogLines = 100;
+
+    #endregion
+
+    #region Private Variables
+
+    private List<String> logMessages = new List<string>();
+    private bool isScrolling;
 
     #endregion
     
