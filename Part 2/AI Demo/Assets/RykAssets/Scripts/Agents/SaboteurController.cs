@@ -34,4 +34,30 @@ public class SaboteurController : MonoBehaviour
     private bool actionPerformed;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void Update()
+    {
+        switch (currentState)
+        {
+            case SaboteurState.EvaluateGrid:
+                EvaluateGrid();
+                break;
+            
+            case SaboteurState.SelectTile:
+                SelectTile();
+                break;
+            
+            case SaboteurState.SabotageTile:
+                SabotageTile();
+                break;
+            
+            case SaboteurState.Cooldown:
+                Cooldown();
+                break;
+        }
+    }
+
+    #endregion
 }
