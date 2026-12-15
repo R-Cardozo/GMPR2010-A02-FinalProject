@@ -37,10 +37,6 @@ public class RelocatePrize : MonoBehaviour
         if(Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
             return;
         
-        // Ignore clicks on UI
-        if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return;
-        
         // Get mouse position
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         
