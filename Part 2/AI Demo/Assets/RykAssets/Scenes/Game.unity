@@ -3469,6 +3469,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bab4e2a8dc00754fae0ef33a432a39e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaboteurController
+  pathGrid: {fileID: 6808306767478998078}
+  navigatorController: {fileID: 7152490802760776411}
+  specialistController: {fileID: 7152490802760776405}
+  prizeLocation: {fileID: 23734776}
+  sabotageCooldown: 5
+  blockedTileDuration: 3
+  retryInterval: 1
 --- !u!1 &1896572981
 GameObject:
   m_ObjectHideFlags: 0
