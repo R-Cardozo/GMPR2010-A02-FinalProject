@@ -11,5 +11,10 @@ public class SaboteurController : MonoBehaviour
     [SerializeField] private AgentController specialistController;
     [SerializeField] private Transform location;
 
+    [Header("Sabotage Settings")]
+    [SerializeField] private float sabotageCooldown = 5f;
+    [SerializeField] private float blockedTileDuration = 3f;
+    [SerializeField] private float retryInterval = 1f;
+
     #endregion
 }
