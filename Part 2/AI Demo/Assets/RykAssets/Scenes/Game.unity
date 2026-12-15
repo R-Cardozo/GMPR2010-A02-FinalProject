@@ -745,12 +745,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 600056647}
+    m_SelectOnDown: {fileID: 325178559}
+    m_SelectOnLeft: {fileID: 1646901059}
+    m_SelectOnRight: {fileID: 1646901059}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
@@ -926,10 +926,10 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 204740657}
+    m_SelectOnDown: {fileID: 1316315529}
+    m_SelectOnLeft: {fileID: 1316315529}
+    m_SelectOnRight: {fileID: 1316315529}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
@@ -1623,12 +1623,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 1756127709}
+    m_SelectOnDown: {fileID: 204740657}
+    m_SelectOnLeft: {fileID: 633985962}
+    m_SelectOnRight: {fileID: 633985962}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
@@ -1931,12 +1931,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 1671330390}
+    m_SelectOnDown: {fileID: 1646901059}
+    m_SelectOnLeft: {fileID: 600056647}
+    m_SelectOnRight: {fileID: 600056647}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
@@ -4023,10 +4023,10 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 325178559}
+    m_SelectOnDown: {fileID: 1671330390}
+    m_SelectOnLeft: {fileID: 325178559}
+    m_SelectOnRight: {fileID: 325178559}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
@@ -5228,12 +5228,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 633985962}
+    m_SelectOnDown: {fileID: 1756127709}
+    m_SelectOnLeft: {fileID: 204740657}
+    m_SelectOnRight: {fileID: 204740657}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
@@ -5330,12 +5330,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 1316315529}
+    m_SelectOnDown: {fileID: 633985962}
+    m_SelectOnLeft: {fileID: 1756127709}
+    m_SelectOnRight: {fileID: 1756127709}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
@@ -5432,12 +5432,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnUp: {fileID: 1646901059}
+    m_SelectOnDown: {fileID: 600056647}
+    m_SelectOnLeft: {fileID: 1671330390}
+    m_SelectOnRight: {fileID: 1671330390}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.4039216, g: 0.4039216, b: 0.4039216, a: 1}
