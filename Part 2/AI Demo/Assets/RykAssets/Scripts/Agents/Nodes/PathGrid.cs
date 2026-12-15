@@ -60,6 +60,14 @@ public class PathGrid : MonoBehaviour
         }
     }
 
+    public List<GridNode> Nodes
+    {
+        get
+        {
+            return nodes;
+        }
+    }
+
     #endregion
 
     #region Public Methods
