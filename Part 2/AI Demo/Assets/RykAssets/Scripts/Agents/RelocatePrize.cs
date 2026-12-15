@@ -20,6 +20,8 @@ public class RelocatePrize : MonoBehaviour
     #region Private Variables
 
     private bool isRelocating;
+    private bool tileSelectionPending;
+    private Vector2 selectionPosition;
 
     #endregion
     
