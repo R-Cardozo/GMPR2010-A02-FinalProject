@@ -223,6 +223,12 @@ public class GridGenerator : MonoBehaviour
             
             availableNodes.Add(node);
         }
+
+        if(availableNodes.Count > 0)
+        {
+            Debug.LogWarning("No available nodes for prize placement.");
+            return;
+        }
     }
 
     // Regenerate tile if not walkable
