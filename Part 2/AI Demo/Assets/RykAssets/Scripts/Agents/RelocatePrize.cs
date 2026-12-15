@@ -6,6 +6,9 @@ public class RelocatePrize : MonoBehaviour
 {
     #region Inspector Variables
 
+    [Header("Raycast Settings")]
+    [SerializeField] private LayerMask tileLayer;
+
     [Header("References")]
     [SerializeField] private PlayerInputReader inputReader;
     [SerializeField] private GridGenerator gridGenerator;
@@ -54,14 +57,23 @@ public class RelocatePrize : MonoBehaviour
         // Cast ray from the camera
         Ray ray = gameCamera.ScreenPointToRay(selectionPosition);
 
-        if(Physics.Raycast(ray, out RaycastHit hit, 100f))
+        if(Physics.Raycast(ray, out RaycastHit hit, 100f, tileLayer))
         {
+            Debug.Log($"Raycast Hit: {hit.collider.name}");
+
             GridNode selectedNode = hit.collider.GetComponentInParent<GridNode>();
 
             if(selectedNode == null)
+            {
+                Debug.LogWarning("No GridNode found on selected tile.");
                 return;
+            }
             
             MovePrize(selectedNode);
+        }
+        else
+        {
+            Debug.Log("Raycase did not hit a tile.");
         }
     }
 
