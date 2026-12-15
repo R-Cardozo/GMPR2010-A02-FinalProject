@@ -92,6 +92,25 @@ public class RelocatePrize : MonoBehaviour
             Debug.Log("Cannot place the prize on an inaccessible tile.");
             return;
         }
+
+        // Prevent placing prize on navigation agents
+        if(pathGrid.WorldToNode(navigatorController.AgentPosition == selectedNode || pathGrid.WorldToNode(specialistController.AgentPosition == selectedNode)))
+        {
+            Debug.Log("Cannot place the prize on an agent.");
+            return;
+        }
+
+        // Move prize
+        prizeLocation.position = selectedNode.WorldPosition;
+
+        // Notify navigation agents of environment change
+        navigatorController.NotifyEnvironmentChange();
+        specialistController.NotifyEnvironmentChange();
+
+        // Exit relocation mode
+        isRelocating = false;
+
+        Debug.Log("Prize Relocated!");
     }
 
     #endregion
