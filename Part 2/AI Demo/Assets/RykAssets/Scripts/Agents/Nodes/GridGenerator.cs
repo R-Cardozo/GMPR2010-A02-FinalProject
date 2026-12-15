@@ -204,6 +204,22 @@ public class GridGenerator : MonoBehaviour
     
     #region Private Methods
 
+    // Generate a random prize location
+    private void GenerateRandomPrizeLocation()
+    {
+        List<GridNode> availableNodes = new List<GridNode>();
+
+        GridNode navigatorNode = pathGrid.WorldToNode(navigatorController.AgentPosition);
+        GridNode specialistNode = pathGrid.WorldToNode(specialistController.AgentPosition);
+        GridNode saboteurNode = pathGrid.WorldToNode(saboteurStart.position);
+
+        foreach (GridNode node in pathGrid.Nodes)
+        {
+            if(node == null || !node.IsWalkable)
+                continue;
+        }
+    }
+
     // Regenerate tile if not walkable
     private void EnsureWalkableTile(Vector2Int coordinate, List<GridNode> generatedNodes)
     {
