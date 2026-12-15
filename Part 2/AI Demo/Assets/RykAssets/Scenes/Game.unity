@@ -3470,6 +3470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaboteurController
   pathGrid: {fileID: 6808306767478998078}
+  gridGenerator: {fileID: 5319743691797946185}
   navigatorController: {fileID: 7152490802760776411}
   specialistController: {fileID: 7152490802760776405}
   prizeLocation: {fileID: 23734776}
