@@ -186,4 +186,17 @@ public class SaboteurController : MonoBehaviour
     }
 
     #endregion
+    
+    #region Private Methods
+
+    private bool PreservesValidRoutes(GridNode candidate, GridNode navigatorNode, GridNode specialistNode, GridNode prizeNode)
+    {
+        // Preserve current visualization path
+        List<GridNode> previousPath = new List<GridNode>(pathGrid.CurrentPath);
+
+        // Temporarily block candidate tile
+        candidate.IsWalkable = false;
+    }
+
+    #endregion
 }
