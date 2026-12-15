@@ -103,6 +103,11 @@ public class SaboteurController : MonoBehaviour
             if(PreservesValidRoutes(node, navigatorNode, specialistNode, prizeNode))
                 eligibleTiles.Add(node);
         }
+
+        if(eligibleTiles.Count > 0)
+            EnterState(SaboteurState.SelectTile);
+        else
+            nextEvaluationTime = Time.time + retryInterval;
     }
 
     #endregion
