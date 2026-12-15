@@ -176,6 +176,13 @@ public class SaboteurController : MonoBehaviour
             navigatorController.NotifyEnvironmentChange();
             specialistController.NotifyEnvironmentChange();
         }
+
+        // Wait until sabotage cooldown has expired
+        if(cooldownTimer >= sabotageCooldown && blockedTile == null)
+        {
+            selectedTile = null;
+            EnterState(SaboteurState.EvaluateGrid);
+        }
     }
 
     #endregion
