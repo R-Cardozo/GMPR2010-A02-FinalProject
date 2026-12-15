@@ -89,7 +89,22 @@ public class RelocatePrize : MonoBehaviour
         
         isRelocating = !isRelocating;
 
-        Debug.Log(isRelocating ? "Select a tile for the prize." : "Prize relocation cancelled.");
+        if (isRelocating)
+        {
+            // Temporarily pause navigation agents
+            navigatorController.StopNavigation();
+            specialistController.StopNavigation();
+
+            Debug.Log("Select a new tile for the prize.");
+        }
+        else
+        {
+            // Resume navigation agents
+            navigatorController.StartNavigation();
+            specialistController.StartNavigation();
+
+            Debug.Log("Prize relocation cancelled.");
+        }
     }
 
     #endregion

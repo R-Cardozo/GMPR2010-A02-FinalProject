@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 233135582183965907}
   - component: {fileID: 1296371225773483229}
   - component: {fileID: 614111041248144802}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Upper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5769186899665729551}
   - component: {fileID: -5613293458336026937}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tundra
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183,7 +183,7 @@ GameObject:
   - component: {fileID: 6210001163047151214}
   - component: {fileID: 5001684888515498555}
   - component: {fileID: 6247715562186872797}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,6 +291,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5769186899665729551}
     m_Modifications:
+    - target: {fileID: 1504326658735366477, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2031911424776200972, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -303,10 +307,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mountain
       objectReference: {fileID: 0}
+    - target: {fileID: 5054868049236193647, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6379844307122243470, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6682752402043336417, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0520985abea1146469bdd336c2e768b6, type: 2}
+    - target: {fileID: 8564203473089994372, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8661296766664443174, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.058
@@ -365,6 +381,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5769186899665729551}
     m_Modifications:
+    - target: {fileID: 1504326658735366477, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2031911424776200972, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -377,10 +397,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mountain (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5054868049236193647, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6379844307122243470, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6682752402043336417, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0520985abea1146469bdd336c2e768b6, type: 2}
+    - target: {fileID: 8564203473089994372, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8661296766664443174, guid: 159da722d5ba48045bb883790ffb3d72, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5

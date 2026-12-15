@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2305778846498283541}
   - component: {fileID: -8689014654132188071}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70,7 +70,7 @@ GameObject:
   - component: {fileID: 8259469934826165564}
   - component: {fileID: 9054572878222757975}
   - component: {fileID: 3533893289511286481}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   - component: {fileID: 6420413600683320149}
   - component: {fileID: 1443713865273543986}
   - component: {fileID: 1603696896883816962}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Upper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -338,9 +338,21 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 776
       objectReference: {fileID: 0}
+    - target: {fileID: 4928310454738351921, guid: f545522034e37fe478aeac94d3c6654d, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347241701310829101, guid: f545522034e37fe478aeac94d3c6654d, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6326050917009844584, guid: f545522034e37fe478aeac94d3c6654d, type: 3}
       propertyPath: m_Name
       value: Lake
+      objectReference: {fileID: 0}
+    - target: {fileID: 6326050917009844584, guid: f545522034e37fe478aeac94d3c6654d, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
