@@ -7,6 +7,7 @@ public class SaboteurController : MonoBehaviour
 
     [Header("Grid Settings")]
     [SerializeField] private PathGrid pathGrid;
+    [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] private AgentController navigatorController;
     [SerializeField] private AgentController specialistController;
     [SerializeField] private Transform prizeLocation;
@@ -39,6 +40,17 @@ public class SaboteurController : MonoBehaviour
 
     private void Update()
     {
+        if(gridGenerator != null && gridGenerator.GameOver)
+        {
+            if(blockedTile != null)
+            {
+                blockedTile.IsSabotaged = false;
+                blockedTile = null;
+            }
+            
+            return;
+        }
+
         switch (currentState)
         {
             case SaboteurState.EvaluateGrid:
