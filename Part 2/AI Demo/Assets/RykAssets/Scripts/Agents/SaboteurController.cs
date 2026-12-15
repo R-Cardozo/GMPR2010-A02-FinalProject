@@ -9,7 +9,7 @@ public class SaboteurController : MonoBehaviour
     [SerializeField] private PathGrid pathGrid;
     [SerializeField] private AgentController navigatorController;
     [SerializeField] private AgentController specialistController;
-    [SerializeField] private Transform location;
+    [SerializeField] private Transform prizeLocation;
 
     [Header("Sabotage Settings")]
     [SerializeField] private float sabotageCooldown = 5f;
@@ -69,6 +69,23 @@ public class SaboteurController : MonoBehaviour
         actionPerformed = false;
 
         Debug.Log($"Saboteur Entered State: {currentState}");
+    }
+
+    // Evaluate eligible tiles to block off/sabotage
+    private void EvaluateGrid()
+    {
+        if(Time.time < nextEvaluationTime)
+            return;
+        
+        eligibleTiles.Clear();
+
+        if(pathGrid == null || navigatorController == null || specialistController == null || prizeLocation == null)
+            return;
+        
+        GridNode navigatorNode = pathGrid.WorldToNode(navigatorController.AgentPosition);
+        GridNode specialistNode = pathGrid.WorldToNode(specialistController.AgentPosition);
+        GridNode saboteurNode = pathGrid.WorldToNode(transform.position);
+        GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
     }
 
     #endregion
