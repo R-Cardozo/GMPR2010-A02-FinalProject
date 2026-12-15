@@ -6,6 +6,6 @@ using UnityEngine.UI;
 public class TerrainAccessibilitySetting
 {
     public TerrainType terrainType;
-    public Toggle accessibilityToggle;
     public bool alwaysAccessible;
+    public bool isAccessible = true;
 }
