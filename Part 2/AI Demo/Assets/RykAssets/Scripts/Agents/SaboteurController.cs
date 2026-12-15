@@ -129,5 +129,22 @@ public class SaboteurController : MonoBehaviour
         EnterState(SaboteurState.SabotageTile);
     }
 
+    private void SabotageTile()
+    {
+        if(actionPerformed)
+            return;
+        
+        actionPerformed = true;
+
+        if(selectedTile == null || !selectedTile.IsWalkable)
+        {
+            EnterState(SabotageState.EvaluateGrid);
+            return;
+        }
+
+        blockedTile = selectedTile;
+        blockedTile.IsWalkable = false;
+    }
+
     #endregion
 }
