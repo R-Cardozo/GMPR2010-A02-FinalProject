@@ -68,10 +68,17 @@ public class GridGenerator : MonoBehaviour
     #region Public Methods
 
     // Set accessibility of terrain
-    public void SetTerrainAccessibility(TerrainAccessibilitySetting setting)
+    public void SetTerrainAccessibility(TerrainType terrainType, bool accessible)
     {
         if(pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
             return;
+        
+        TerrainAccessibilitySetting setting = terrainSettings.Find(item => item.terrainType == terrainType);
+
+        if(setting == null || setting.alwaysAccessible)
+            return;
+        
+        setting.isAccessible = accessible;
         
         ApplyTerrainAccessibility();
 
