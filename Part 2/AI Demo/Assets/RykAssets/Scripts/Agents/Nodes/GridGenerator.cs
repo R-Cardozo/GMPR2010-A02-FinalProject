@@ -79,22 +79,37 @@ public class GridGenerator : MonoBehaviour
     }
 
     // Set accessibility of terrain
-    public void SetTerrainAccessibility(TerrainType terrainType, bool accessible)
+    public bool SetTerrainAccessibility(TerrainType terrainType, bool accessible)
     {
         if(pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
-            return;
+            return false;
         
         TerrainAccessibilitySetting setting = terrainSettings.Find(item => item.terrainType == terrainType);
 
         if(setting == null || setting.alwaysAccessible)
-            return;
+            return false;
+        
+        // Remember previous setting
+        bool previousAccessibility = setting.isAccessible;
         
         setting.isAccessible = accessible;
         
         ApplyTerrainAccessibility();
 
+        // Ensure both agents can still reach the prize
+        if (!HasValidRoutes())
+        {
+            setting.isAccessible = previousAccessibility;
+            ApplyTerrainAccessibility();
+
+            Debug.LogWarning("Terrain accessibility change would prevent a valid route.");
+            return false;
+        }
+
         navigatorController.NotifyEnvironmentChange();
         specialistController.NotifyEnvironmentChange();
+
+        return true;
     }
 
     // Apply accessibility of terrain
