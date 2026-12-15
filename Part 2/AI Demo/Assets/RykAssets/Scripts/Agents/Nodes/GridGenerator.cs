@@ -229,6 +229,9 @@ public class GridGenerator : MonoBehaviour
             Debug.LogWarning("No available nodes for prize placement.");
             return;
         }
+
+        GridNode selectedNode = availableNodes[Random.Range(0, availableNodes.Count)];
+        prizeLocation.position = selectedNode.WorldPosition;
     }
 
     // Regenerate tile if not walkable
