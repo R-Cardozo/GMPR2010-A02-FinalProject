@@ -21,7 +21,7 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] private GameObject[] availableTerrain;
 
     [Header("Terrain Accessibility")]
-    [SerializeField] private List<TerrainAccessibilitySettings> terrainSettings;
+    [SerializeField] private List<TerrainAccessibilitySetting> terrainSettings;
 
     [Header("Agents")]
     [SerializeField] private AgentController navigatorController;
@@ -68,7 +68,7 @@ public class GridGenerator : MonoBehaviour
     #region Public Methods
 
     // Set accessibility of terrain
-    public void SetTerrainAccessibility(TerrainAccessibilitySettings settings)
+    public void SetTerrainAccessibility(TerrainAccessibilitySetting setting)
     {
         if(pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
             return;
@@ -77,6 +77,25 @@ public class GridGenerator : MonoBehaviour
 
         navigatorController.NotifyEnvironmentChange();
         specialistController.NotifyEnvironmentChange();
+    }
+
+    // Apply accessibility of terrain
+    public void ApplyTerrainAccessibility()
+    {
+        foreach (GridNode node in pathGrid.Nodes)
+        {
+            if(node == null)
+                continue;
+            
+            foreach(TerrainAccessibilitySetting setting in terrainSettings)
+            {
+                if(node.TerrainType != setting.terrainType)
+                    continue;
+                
+                node.IsWalkable = setting.alwaysAccessible || setting.accessibilityToggle == null || setting.accessibilityToggle.isOn;
+                break;
+            }
+        }
     }
 
     // Display winner when prize reached

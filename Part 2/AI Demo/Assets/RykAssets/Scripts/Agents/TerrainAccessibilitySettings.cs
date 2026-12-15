@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [Serializable]
-public class TerrainAccessibilitySettings
+public class TerrainAccessibilitySetting
 {
     public TerrainType terrainType;
     public Toggle accessibilityToggle;
