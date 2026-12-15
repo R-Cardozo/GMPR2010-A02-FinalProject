@@ -1,6 +1,9 @@
 using UnityEngine;
 
-public class SaboteurState
+public enum SaboteurState
 {
-    
+    EvaluateGrid,
+    SelectTile,
+    SabotageTile,
+    Cooldown
 }
