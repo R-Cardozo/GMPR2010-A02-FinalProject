@@ -81,7 +81,7 @@ public class GridGenerator : MonoBehaviour
     // Set accessibility of terrain
     public bool SetTerrainAccessibility(TerrainType terrainType, bool accessible)
     {
-        if(pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
+        if(gameOver || pathGrid == null || pathGrid.Nodes.Count == 0 || isGenerating)
             return false;
         
         TerrainAccessibilitySetting setting = terrainSettings.Find(item => item.terrainType == terrainType);
