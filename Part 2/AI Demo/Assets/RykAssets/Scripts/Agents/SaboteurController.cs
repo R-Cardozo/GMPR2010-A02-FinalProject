@@ -122,6 +122,11 @@ public class SaboteurController : MonoBehaviour
             EnterState(SaboteurState.EvaluateGrid);
             return;
         }
+
+        int randomIndex = Random.Range(0, eligibleTiles.Count);
+        selectedTile = eligibleTiles[randomIndex];
+
+        EnterState(SaboteurState.SabotageTile);
     }
 
     #endregion
