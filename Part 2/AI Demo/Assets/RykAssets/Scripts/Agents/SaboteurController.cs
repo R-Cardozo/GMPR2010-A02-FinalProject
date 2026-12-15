@@ -17,4 +17,21 @@ public class SaboteurController : MonoBehaviour
     [SerializeField] private float retryInterval = 1f;
 
     #endregion
+    
+    #region Private Variables
+
+    private SaboteurState currentState = SaboteurState.EvaluateGrid;
+
+    private List<GridNode> eligibleTiles = new List<GridNode>();
+
+    private GridNode selectedTile;
+    private GridNode blockedTile;
+
+    private float cooldownTimer;
+    private float blockedTileTimer;
+    private float nextEvaluationTime;
+
+    private bool actionPerformed;
+
+    #endregion
 }
