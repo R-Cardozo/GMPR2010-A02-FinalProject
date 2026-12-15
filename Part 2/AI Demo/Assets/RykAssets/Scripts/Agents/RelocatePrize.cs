@@ -37,6 +37,29 @@ public class RelocatePrize : MonoBehaviour
         inputReader.SelectTileEvent -= HandleTileSelection;
     }
 
+    private void Update()
+    {
+        if(!tileSelectionPending)
+            return;
+        
+        tileSelectionPending = false;
+
+        if(!isRelocating)
+            return;
+        
+        // Ignore clicks on UI
+        if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+        
+        // Cast ray from the camera
+        Ray ray = gameCamera.ScreenPointToRay(selectionPosition);
+
+        if(Physics.Raycast(ray, out RaycastHit hit, 100f))
+        {
+            GridNode selectedNode
+        }
+    }
+
     #endregion
     
     #region Public Methods
