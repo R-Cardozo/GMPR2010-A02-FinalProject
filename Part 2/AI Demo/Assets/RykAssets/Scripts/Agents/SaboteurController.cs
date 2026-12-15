@@ -36,6 +36,7 @@ public class SaboteurController : MonoBehaviour
     private float nextEvaluationTime;
 
     private bool actionPerformed;
+    private bool isPaused;
 
     #endregion
     
@@ -78,6 +79,28 @@ public class SaboteurController : MonoBehaviour
             case SaboteurState.Cooldown:
                 Cooldown();
                 break;
+        }
+    }
+
+    #endregion
+
+    #region Public Methods
+
+    // Pause saboteur when called, and if applicable, restore temporarily blocked tile
+    public void SetPaused(bool paused)
+    {
+        isPaused = paused;
+
+        if(isPaused && blockedTile != null)
+        {
+            blockedTile.IsSabotaged = false;
+
+            Debug.Log($"Saboteur Restored Tile: {blockedTile.Coordinate}");
+
+            blockedTile = null;
+
+            navigatorController.NotifyEnvironmentChange();
+            specialistController.NotifyEnvironmentChange();
         }
     }
 
