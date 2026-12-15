@@ -27,9 +27,9 @@ public class PauseMenuController : MonoBehaviour
 
     private void Start()
     {
-        // Hide cursor on start
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        // Keep cursor visible during gameplay
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     private void OnDestroy()
