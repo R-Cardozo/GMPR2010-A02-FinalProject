@@ -22,4 +22,18 @@ public class RelocatePrize : MonoBehaviour
     private bool isRelocating;
 
     #endregion
+    
+    #region Unity Methods
+
+    private void OnEnable()
+    {
+        inputReader.SelectTileEvent += HandleTileSelection;
+    }
+
+    private void OnDisable()
+    {
+        inputReader.SelectTileEvent -= HandleTileSelection;
+    }
+
+    #endregion
 }
