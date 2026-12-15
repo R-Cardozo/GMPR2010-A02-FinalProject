@@ -217,6 +217,11 @@ public class GridGenerator : MonoBehaviour
         {
             if(node == null || !node.IsWalkable)
                 continue;
+            
+            if(node == navigatorNode || node == specialistNode || node == saboteurNode)
+                continue;
+            
+            availableNodes.Add(node);
         }
     }
 
