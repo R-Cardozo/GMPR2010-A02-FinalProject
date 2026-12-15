@@ -86,6 +86,19 @@ public class SaboteurController : MonoBehaviour
         GridNode specialistNode = pathGrid.WorldToNode(specialistController.AgentPosition);
         GridNode saboteurNode = pathGrid.WorldToNode(transform.position);
         GridNode prizeNode = pathGrid.WorldToNode(prizeLocation.position);
+
+        if(navigatorNode == null || specialistNode == null || saboteurNode == null || prizeNode == null)
+            return;
+        
+        foreach(GridNode node in pathGrid.Nodes)
+        {
+            if(node == null || !node.IsWalkable)
+                continue;
+            
+            // Prevents saboteur from blocking the prize or occupied tiles
+            if(node == navigatorNode || node == specialistNode || node == saboteurNode || node == prizeNode)
+                continue;
+        }
     }
 
     #endregion
