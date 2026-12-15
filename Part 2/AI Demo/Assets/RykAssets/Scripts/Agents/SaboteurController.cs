@@ -62,6 +62,9 @@ public class SaboteurController : MonoBehaviour
             return;
         }
 
+        if(isPaused)
+            return;
+
         switch (currentState)
         {
             case SaboteurState.EvaluateGrid:
