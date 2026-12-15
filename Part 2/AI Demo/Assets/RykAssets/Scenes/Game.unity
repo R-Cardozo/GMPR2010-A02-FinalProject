@@ -703,6 +703,7 @@ GameObject:
   m_Component:
   - component: {fileID: 204740656}
   - component: {fileID: 204740657}
+  - component: {fileID: 204740658}
   m_Layer: 5
   m_Name: TundraToggle
   m_TagString: Untagged
@@ -779,6 +780,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &204740658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 204740655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 204740657}
+  terrainType: 5
 --- !u!224 &270474912 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6960808205022289247, guid: 72efc2ea51d94384587cea5a4c76f30c, type: 3}
@@ -1550,6 +1566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 600056646}
   - component: {fileID: 600056647}
+  - component: {fileID: 600056648}
   m_Layer: 5
   m_Name: RiverToggle
   m_TagString: Untagged
@@ -1626,6 +1643,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &600056648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600056645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 600056647}
+  terrainType: 4
 --- !u!1 &600824109
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,6 +1874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 633985961}
   - component: {fileID: 633985962}
+  - component: {fileID: 633985963}
   m_Layer: 5
   m_Name: LakeToggle
   m_TagString: Untagged
@@ -1918,6 +1951,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &633985963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633985960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 633985962}
+  terrainType: 1
 --- !u!1 &639477637
 GameObject:
   m_ObjectHideFlags: 0
@@ -5224,6 +5272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1646901058}
   - component: {fileID: 1646901059}
+  - component: {fileID: 1646901060}
   m_Layer: 5
   m_Name: MountainsToggle
   m_TagString: Untagged
@@ -5300,6 +5349,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &1646901060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646901057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 1646901059}
+  terrainType: 2
 --- !u!1 &1671330388
 GameObject:
   m_ObjectHideFlags: 0
@@ -5310,6 +5374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1671330389}
   - component: {fileID: 1671330390}
+  - component: {fileID: 1671330391}
   m_Layer: 5
   m_Name: ForestToggle
   m_TagString: Untagged
@@ -5386,6 +5451,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &1671330391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671330388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 1671330390}
+  terrainType: 0
 --- !u!1 &1756127707
 GameObject:
   m_ObjectHideFlags: 0
@@ -5396,6 +5476,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1756127708}
   - component: {fileID: 1756127709}
+  - component: {fileID: 1756127710}
   m_Layer: 5
   m_Name: PlainsToggle
   m_TagString: Untagged
@@ -5472,6 +5553,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &1756127710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756127707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946a007b56822a04dabffd614fa9adcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainAccessibilityToggle
+  gridGenerator: {fileID: 5319743691797946185}
+  accessibilityToggle: {fileID: 1756127709}
+  terrainType: 3
 --- !u!1 &1775327337
 GameObject:
   m_ObjectHideFlags: 0
@@ -7170,6 +7266,62 @@ PrefabInstance:
       propertyPath: terrainSpecialistStart
       value: 
       objectReference: {fileID: 1288011874}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[1].terrainType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[2].terrainType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[3].terrainType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[4].terrainType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[5].terrainType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[0].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[1].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[2].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[3].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[4].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[5].isAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[0].alwaysAccessible
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728374113482626887, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
+      propertyPath: terrainSettings.Array.data[3].alwaysAccessible
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3850679682650853362, guid: 333850e717e75d74bab764fdd49bf4b9, type: 3}
       propertyPath: m_Name
       value: GridSetup
