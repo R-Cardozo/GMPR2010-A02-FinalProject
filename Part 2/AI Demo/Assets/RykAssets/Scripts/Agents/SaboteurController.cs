@@ -199,6 +199,14 @@ public class SaboteurController : MonoBehaviour
 
         List<GridNode> navigatorPath = pathGrid.RunSearch(navigatorNode, prizeNode);
         List<GridNode> specialistPath = pathGrid.RunSearch(specialistNode, prizeNode, true);
+
+        // Restore candidate tile
+        candidate.IsWalkable = true;
+
+        // Restore previous visualization path
+        pathGrid.SetPath(previousPath);
+
+        return navigatorPath.Count > 0 && specialistPath.Count > 0;
     }
 
     #endregion
