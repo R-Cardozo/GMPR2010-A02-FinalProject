@@ -67,6 +67,12 @@ public class GridGenerator : MonoBehaviour
     
     #region Public Methods
 
+    // Get accessibility of terrain
+    public void GetTerrainAccessibility()
+    {
+        
+    }
+
     // Set accessibility of terrain
     public void SetTerrainAccessibility(TerrainType terrainType, bool accessible)
     {
