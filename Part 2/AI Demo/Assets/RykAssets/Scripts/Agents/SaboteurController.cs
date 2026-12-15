@@ -138,7 +138,7 @@ public class SaboteurController : MonoBehaviour
 
         if(selectedTile == null || !selectedTile.IsWalkable)
         {
-            EnterState(SabotageState.EvaluateGrid);
+            EnterState(SaboteurState.EvaluateGrid);
             return;
         }
 
