@@ -84,5 +84,15 @@ public class RelocatePrize : MonoBehaviour
         }
     }
 
+    private void MovePrize(GridNode selectedNode)
+    {
+        // Prevent placing prize on inaccessible/sabotaged tiles
+        if (!selectedNode.IsWalkable)
+        {
+            Debug.Log("Cannot place the prize on an inaccessible tile.");
+            return;
+        }
+    }
+
     #endregion
 }
