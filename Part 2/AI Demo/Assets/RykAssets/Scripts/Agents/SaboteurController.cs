@@ -157,5 +157,26 @@ public class SaboteurController : MonoBehaviour
         EnterState(SaboteurState.Cooldown);
     }
 
+    private void Cooldown()
+    {
+        cooldownTimer += Time.deltaTime;
+        blockedTileTimer += Time.deltaTime;
+
+        // Restore temporarily blocked tile
+        if(blockedTile != null && blockedTileTimer >= blockedTileDuration)
+        {
+            blockedTile.IsWalkable = true;
+
+            Debug.Log($"Saboteur Restored Tile: {blockedTile.Coordinate}");
+
+            blockedTile = null;
+
+            // Notify both navigation agents that the tile is accessible again,
+            // and they can recalculate their routes
+            navigatorController.NotifyEnvironmentChange();
+            specialistController.NotifyEnvironmentChange();
+        }
+    }
+
     #endregion
 }
