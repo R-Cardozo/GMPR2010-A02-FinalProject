@@ -8,10 +8,10 @@
 
 ## Part 1
 
-[>> Part 1 - Project Management Wesbite <<](https://r-cardozo.notion.site/gmpr2010-project-management)
+[>> Part 1 - Project Management Website <<](https://r-cardozo.notion.site/gmpr2010-project-management)
 
 ---
 
 ## Part 2
 
-[>> Part 2 - Project Management Wesbite <<](https://r-cardozo.notion.site/gmpr2010-project-management-p2)
+[>> Part 2 - Project Management Website <<](https://r-cardozo.notion.site/gmpr2010-project-management-p2)
