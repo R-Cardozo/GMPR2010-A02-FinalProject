@@ -18,8 +18,17 @@ MonoBehaviour:
   m_PlatformId: 84a3bb9e7420477f885e98145999eb20
   m_PlatformBuildProfile:
     rid: 8325754189716652032
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/RykAssets/Scenes/Menu.unity
+    m_guid: 0ba55c8882d742b43b0554e3b8a3d285
+  - m_enabled: 1
+    m_path: Assets/RykAssets/Scenes/Game.unity
+    m_guid: 19a2b6c38ae7d8445b176ee08c95d8e8
+  - m_enabled: 1
+    m_path: Assets/RykAssets/Scenes/Settings.unity
+    m_guid: a677a12267627b749aec55f09d9eac28
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
